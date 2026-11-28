@@ -1,0 +1,64 @@
+.page {
+  width: fit-content;
+  max-width: 100%;
+  margin: 48px 16px 32px;
+  box-sizing: border-box;
+  color: var(--text);
+}
+
+.tagline {
+  color: var(--text);
+  max-width: 56ch;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.post-list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list-item {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.post-list-link {
+  color: var(--text-h);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.post-list-date {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.post-list-lede {
+  margin-top: 0.5rem;
+}
+
+.all-recipes {
+  display: inline-block;
+  margin: 1.5rem 0 1rem;
+  color: var(--accent);
+}
+
+/* The base sheet centres h1 and h2 for the index. A post reads left-aligned. */
+.post .blog-post-title,
+.post .blog-post-body h2 {
+  text-align: left;
+}
+
+.post .blog-post-title {
+  margin: 0 0 0.5rem;
+}
+
+.placeholder {
+  font-style: italic;
+}

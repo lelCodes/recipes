@@ -1,0 +1,4 @@
+{
+  "extends": "@lelcodes/ui/stylelint",
+  "ignoreFiles": ["**/dist/**", "**/coverage/**", "**/node_modules/**"]
+}
