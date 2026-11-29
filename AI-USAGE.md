@@ -15,6 +15,7 @@ Baseline commit `909d9c0` (2026-11-28). Regenerate with `node scripts/ai-attribu
 | Change type | Commits | By Claude | By the author |
 |---|---|---|---|
 | `feat` | 1 | 2,011 | 0 |
+| `chore` | 1 | 0 | 0 |
 
 ## Measurement Scope
 
@@ -42,4 +43,4 @@ Baseline commit `909d9c0` (2026-11-28). Regenerate with `node scripts/ai-attribu
 - `playwright-report/**`
 - `test-results/**`
 
-_Generated 2026-11-29 08:00:01Z.
+_Generated 2026-11-29 08:00:48Z.
