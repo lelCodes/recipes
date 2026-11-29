@@ -180,8 +180,6 @@ export const cranberrySauce: Post = {
   lede: "Orange, cinnamon, and lemon, ready in under 30 minutes.",
   body: (
     <>
-      {/* TODO(Lauren): replace this placeholder with the real intro. */}
-      <p className="placeholder">Intro coming soon.</p>
       <RecipeCard recipe={cranberrySauceRecipe} />
     </>
   ),

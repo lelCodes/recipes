@@ -14,7 +14,6 @@ function PostIndex() {
   return (
     <>
       <h1>{SITE_TITLE}</h1>
-      <p className="tagline">Recipes from my kitchen, with the stories behind them.</p>
       <ul className="post-list">
         {POSTS.map((p) => (
           <li key={p.slug} className="post-list-item">
