@@ -183,6 +183,22 @@ describe("RecipeCard", () => {
     expect(container.querySelector(".recipe-timeline")).toBeNull();
   });
 
+  it("shows a step's note on its own line under the action", () => {
+    render(
+      <RecipeCard
+        recipe={{
+          title: "T",
+          ingredients: ["a"],
+          steps: [{ action: "Simmer", note: "Watch for overflow" }, { action: "Serve" }],
+        }}
+      />,
+    );
+    const notes = document.querySelectorAll(".recipe-card-note");
+    expect(notes).toHaveLength(1);
+    expect(notes[0].textContent).toBe("⚠ Watch for overflow");
+    expect(notes[0].parentElement!.className).toBe("recipe-card-action");
+  });
+
   it("keeps a caller's class and attributes", () => {
     render(<RecipeCard recipe={cranberry} className="wide" id="r1" />);
     const region = screen.getByRole("region");

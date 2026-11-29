@@ -6,6 +6,7 @@ import type { Post } from "./types";
 export const cranberrySauceRecipe: Recipe = {
   title: "Cranberry Sauce",
   totalTime: "28 min",
+  servings: "8 to 10",
   times: [
     { label: "Prep", value: "4 min" },
     { label: "Cook", value: "19 min" },
@@ -101,6 +102,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       checkpoint: "Intermittently",
+      note: "Watch for bubbling up and overflow. Lower the heat or crack the lid if it rises.",
       action: (
         <>
           <mark>Check</mark> whether the <strong>cranberries</strong> have burst
@@ -161,6 +163,7 @@ export const cranberrySauceRecipe: Recipe = {
       lane: "Pot",
       step: "9",
       label: "Simmer until berries burst",
+      note: "Watch for overflow",
       start: 9,
       end: 20,
       passive: true,
@@ -177,7 +180,7 @@ export const cranberrySauce: Post = {
   slug: "cranberry-sauce",
   title: "Cranberry Sauce",
   date: "2026-11-28",
-  lede: "Orange, cinnamon, and lemon, ready in under 30 minutes.",
+  recipe: cranberrySauceRecipe,
   body: (
     <>
       <RecipeCard recipe={cranberrySauceRecipe} />

@@ -231,6 +231,29 @@ describe("RecipeTimeline", () => {
     expect(callouts.map((c) => c.textContent)).toContain("5. Cover with lid");
   });
 
+  it("shows a note as a separate caution chip after the label", () => {
+    const { container } = render(
+      <RecipeTimeline
+        schedule={[
+          {
+            lane: "Pot",
+            step: "9",
+            label: "Simmer",
+            start: 0,
+            end: 10,
+            note: "Watch for overflow",
+          },
+        ]}
+      />,
+    );
+    const text = container.querySelector(".recipe-timeline-callout-text")!;
+    expect(text.querySelector(".recipe-timeline-note")!.textContent).toBe("⚠ Watch for overflow");
+    const bar = screen.getByTitle("9. Simmer: 10 min, minute 0 to 10");
+    expect(bar.querySelector(".recipe-timeline-sr")!.textContent).toBe(
+      "9. Simmer, 10 min, minute 0 to 10. Caution: Watch for overflow",
+    );
+  });
+
   it("omits the lower callouts when there is a single lane", () => {
     const { container } = render(<RecipeTimeline schedule={[schedule[0]]} />);
     expect(container.querySelector(".recipe-timeline-callouts-below")).toBeNull();

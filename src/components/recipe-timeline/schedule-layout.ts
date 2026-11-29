@@ -14,6 +14,8 @@ export interface ScheduleItem {
   step?: string;
   // Waiting time (simmering, cooling) rather than hands-on work.
   passive?: boolean;
+  // A caution shown as a separate chip after the label ("Watch for overflow").
+  note?: string;
 }
 
 export interface Placed {
@@ -82,8 +84,9 @@ export function calloutText(item: ScheduleItem, total: number) {
 
 // Approximate label width in rem at the callout font size (0.875rem), plus
 // the elbow and a gap, so neighbouring labels never touch.
-export function labelWidthRem(text: string) {
-  return text.length * 0.5 + 1.25;
+export function labelWidthRem(text: string, note?: string) {
+  // A note chip adds its own text, the warning sign, padding, and a gap.
+  return text.length * 0.5 + 1.25 + (note ? note.length * 0.45 + 2.25 : 0);
 }
 
 // Packs callouts row by row, starting nearest the chart. Each label sits at
@@ -113,7 +116,7 @@ export function placeCallouts(
         item,
         text,
         anchor: pct((item.start + item.end) / 2),
-        width: (labelWidthRem(text) / trackRem) * 100,
+        width: (labelWidthRem(text, item.note) / trackRem) * 100,
       };
     })
     .sort((a, b) => a.anchor - b.anchor);

@@ -25,6 +25,8 @@ export interface RecipeActionStep {
   // Overrides the running number, for alternatives such as "1a" and "OR 1b".
   // A labelled step does not advance the count.
   label?: string;
+  // A caution shown on its own line under the action.
+  note?: ReactNode;
 }
 
 // A subheading row inside the steps table ("Day of cooking").
@@ -148,7 +150,10 @@ export function RecipeCard({ recipe, headingLevel = 2, className, ...props }: Re
                 <tr key={i}>
                   <td className="recipe-card-number">{numbers[i]}</td>
                   {hasCheckpoints && <td className="recipe-card-checkpoint">{s.checkpoint}</td>}
-                  <td className="recipe-card-action">{s.action}</td>
+                  <td className="recipe-card-action">
+                    {s.action}
+                    {s.note != null && <span className="recipe-card-note">⚠ {s.note}</span>}
+                  </td>
                 </tr>
               ),
             )}

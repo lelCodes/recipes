@@ -99,6 +99,16 @@ describe("App", () => {
     expect(document.title).toBe("Recipes");
   });
 
+  it("shows each post's total time and servings on the index", () => {
+    const { container } = render(<App />);
+    const facts = container.querySelector(".post-list-facts")!;
+    expect([...facts.querySelectorAll("div")].map((d) => d.textContent)).toEqual([
+      "Total28 min",
+      "Serves8 to 10",
+    ]);
+    expect(container.querySelector(".post-list-lede")).toBeNull();
+  });
+
   it("opens the Cranberry Sauce post with its recipe card", () => {
     render(<App />);
     goTo("#/cranberry-sauce");

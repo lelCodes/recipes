@@ -23,6 +23,22 @@ function PostIndex() {
             <time dateTime={p.date} className="post-list-date">
               {formatPostDate(p.date, "en-US")}
             </time>
+            {p.recipe && (p.recipe.totalTime || p.recipe.servings) && (
+              <dl className="post-list-facts">
+                {p.recipe.totalTime && (
+                  <div>
+                    <dt>Total</dt>
+                    <dd>{p.recipe.totalTime}</dd>
+                  </div>
+                )}
+                {p.recipe.servings && (
+                  <div>
+                    <dt>Serves</dt>
+                    <dd>{p.recipe.servings}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
             {p.lede && <p className="post-list-lede">{p.lede}</p>}
           </li>
         ))}

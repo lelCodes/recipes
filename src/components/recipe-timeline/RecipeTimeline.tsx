@@ -92,7 +92,10 @@ function Callouts({
               height: `${p.row * ROW_REM + ROW_REM / 2 + 0.25 + offset}rem`,
             }}
           >
-            <span className="recipe-timeline-callout-text">{p.text}</span>
+            <span className="recipe-timeline-callout-text">
+              {p.text}
+              {p.item.note && <span className="recipe-timeline-note">⚠ {p.item.note}</span>}
+            </span>
           </div>
         ))}
       </div>
@@ -172,7 +175,7 @@ export function RecipeTimeline({
                           </span>
                         )}
                         <span className="recipe-timeline-sr">
-                          {`${labelOf(s)}, ${whenOf(s)}${s.passive ? ", waiting" : ""}`}
+                          {`${labelOf(s)}, ${whenOf(s)}${s.passive ? ", waiting" : ""}${s.note ? `. Caution: ${s.note}` : ""}`}
                         </span>
                       </li>
                     ))}
