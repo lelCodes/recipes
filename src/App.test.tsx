@@ -4,6 +4,7 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { POSTS } from "./posts";
+import { cranberrySauceRecipe } from "./posts/cranberry-sauce";
 import { slugFromHash } from "./use-hash-route";
 import {
   BACK_LINK_DEFAULT_HREF,
@@ -45,6 +46,29 @@ describe("POSTS", () => {
   });
 });
 
+describe("cranberry sauce schedule", () => {
+  it("numbers every chart item with a step from the steps table", () => {
+    const schedule = cranberrySauceRecipe.schedule!;
+    const stepCount = cranberrySauceRecipe.steps.filter((s) => !("section" in s)).length;
+    for (const item of schedule) {
+      expect(item.step, item.label).toBeDefined();
+      expect(Number(item.step)).toBeGreaterThanOrEqual(1);
+      expect(Number(item.step)).toBeLessThanOrEqual(stepCount);
+    }
+    expect(new Set(schedule.map((i) => i.step)).size).toBe(stepCount);
+  });
+});
+
+describe("cranberry sauce parallel work", () => {
+  it("runs some prep during the pot's waiting time", () => {
+    const schedule = cranberrySauceRecipe.schedule!;
+    const waits = schedule.filter((i) => i.lane === "Pot" && i.passive);
+    const prep = schedule.filter((i) => i.lane === "Prep");
+    const overlaps = prep.some((p) => waits.some((w) => p.start < w.end && w.start < p.end));
+    expect(overlaps).toBe(true);
+  });
+});
+
 describe("App", () => {
   it("renders the back link with the package's default href and label", () => {
     render(<App />);
@@ -83,8 +107,9 @@ describe("App", () => {
     expect(article.querySelector("time")!.textContent).toBe("November 28, 2026");
     expect(article.querySelector(".blog-post-byline")!.textContent).toBe("Lauren Vu");
     const card = screen.getByRole("region", { name: "Cranberry Sauce" });
-    expect(card.querySelectorAll(".recipe-card-ingredients li")).toHaveLength(5);
-    expect(card.querySelectorAll("tbody tr")).toHaveLength(8);
+    expect(card.querySelectorAll(".recipe-card-ingredients li")).toHaveLength(8);
+    expect(card.querySelectorAll("tbody tr:not(.recipe-card-section)")).toHaveLength(14);
+    expect(card.querySelectorAll("tbody tr.recipe-card-section")).toHaveLength(0);
     expect(document.title).toBe("Cranberry Sauce | Recipes");
   });
 

@@ -1,0 +1,93 @@
+/* Blog post. Long-form prose styled from the palette tokens. Every selector
+   sits inside :where() so a caller's class wins regardless of stylesheet
+   order. Outer width and spacing are left to the caller. */
+:where(.blog-post) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+:where(.blog-post-header) {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+:where(.blog-post-title) {
+  margin: 0 0 0.5rem;
+  color: var(--text-h);
+  line-height: 1.2;
+}
+
+:where(.blog-post-lede) {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+:where(.blog-post-meta) {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+:where(.blog-post-body h2, .blog-post-body h3, .blog-post-body h4) {
+  margin: 2rem 0 0.5rem;
+  color: var(--text-h);
+  line-height: 1.25;
+}
+
+/* Only the post's own prose is justified, so embedded cards keep their layout. */
+:where(.blog-post-body > p, .blog-post-body > ul > li, .blog-post-body > ol > li) {
+  text-align: justify;
+  hyphens: auto;
+}
+
+:where(.blog-post-body p, .blog-post-body ul, .blog-post-body ol) {
+  margin: 0 0 1rem;
+}
+
+:where(.blog-post-body a) {
+  color: var(--accent);
+}
+
+:where(.blog-post-body blockquote) {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--accent);
+  font-style: italic;
+}
+
+:where(.blog-post-body img, .blog-post-body video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+:where(.blog-post-body figure) {
+  margin: 0 0 1rem;
+}
+
+:where(.blog-post-body figcaption) {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+:where(.blog-post-body code) {
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+:where(.blog-post-body hr) {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Embedded cards (a RecipeCard) get the same vertical rhythm as prose. */
+:where(.blog-post-body > .card) {
+  margin: 1.5rem 0;
+}

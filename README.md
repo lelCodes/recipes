@@ -3,7 +3,7 @@
 
 # Recipes
 
-Recipe blog for lelcodes.github.io, served at `lelcodes.github.io/recipes`. Built from [site-template](https://github.com/lelCodes/site-template) with Vite, React 19, and TypeScript. Each post uses `BlogPost` from **[@lelcodes/ui](https://www.npmjs.com/package/@lelcodes/ui)** and embeds a `RecipeCard`.
+Recipe blog for lelcodes.github.io, served at `lelcodes.github.io/recipes`. Built from [site-template](https://github.com/lelCodes/site-template) with Vite, React 19, and TypeScript. Themes, the switcher, and the back link come from **[@lelcodes/ui](https://www.npmjs.com/package/@lelcodes/ui)**. Each post renders with `BlogPost` and embeds a `RecipeCard`, whose optional `schedule` draws a `RecipeTimeline`: one lane per place of work, so overlapping bars show steps done in parallel. These three components live in [src/components/](src/components/) until they move into the package.
 
 ## Layout
 

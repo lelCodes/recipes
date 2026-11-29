@@ -2,14 +2,8 @@
 
 import "./App.css";
 import { useEffect } from "react";
-import {
-  BackLink,
-  BlogPost,
-  FooterCredits,
-  ThemeSwitcher,
-  formatPostDate,
-  useTheme,
-} from "@lelcodes/ui";
+import { BackLink, FooterCredits, ThemeSwitcher, useTheme } from "@lelcodes/ui";
+import { BlogPost, formatPostDate } from "./components/blog-post";
 import { POSTS, findPost, type Post } from "./posts";
 import { useHashRoute } from "./use-hash-route";
 
