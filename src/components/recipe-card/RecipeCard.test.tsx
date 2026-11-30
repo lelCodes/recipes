@@ -165,12 +165,12 @@ describe("RecipeCard", () => {
     expect(action.querySelector("strong")!.textContent).toBe("cinnamon");
   });
 
-  it("draws the schedule above the steps table when one is given", () => {
+  it("draws the plan's timeline above the steps table when one is given", () => {
     const { container } = render(
       <RecipeCard
         recipe={{
           ...cranberry,
-          schedule: [{ lane: "Pot", step: "1", label: "Combine", start: 0, end: 5 }],
+          plan: [{ id: "combine", lane: "Pot", step: "1", label: "Combine", minutes: 5 }],
         }}
       />,
     );
@@ -178,7 +178,7 @@ describe("RecipeCard", () => {
     expect(timeline.nextElementSibling!.className).toBe("recipe-card-scroll");
   });
 
-  it("omits the schedule when none is given", () => {
+  it("omits the timeline when there is no plan", () => {
     const { container } = render(<RecipeCard recipe={cranberry} />);
     expect(container.querySelector(".recipe-timeline")).toBeNull();
   });

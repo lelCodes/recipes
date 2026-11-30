@@ -2,7 +2,7 @@
 
 import { type ReactNode } from "react";
 import { Card, type CardProps } from "@lelcodes/ui";
-import { RecipeTimeline, type ScheduleItem } from "../recipe-timeline";
+import { planToSchedule, RecipeTimeline, type PlanHold, type PlanStep } from "../recipe-timeline";
 import "./recipe-card.css";
 
 export interface RecipeTime {
@@ -43,8 +43,11 @@ export interface Recipe {
   servings?: string;
   ingredients: readonly RecipeIngredient[];
   steps: readonly RecipeStep[];
-  // Minute-by-minute plan, drawn as a horizontal timeline above the steps table.
-  schedule?: readonly ScheduleItem[];
+  // Planner-ready steps. Their computed schedule draws as a horizontal
+  // timeline above the steps table.
+  plan?: readonly PlanStep[];
+  // How long the finished dish stays good, for planning several dishes.
+  hold?: PlanHold;
   notes?: readonly ReactNode[];
 }
 
@@ -126,8 +129,8 @@ export function RecipeCard({ recipe, headingLevel = 2, className, ...props }: Re
       ))}
 
       <Sub className="recipe-card-subheading">Steps</Sub>
-      {recipe.schedule && recipe.schedule.length > 0 && (
-        <RecipeTimeline schedule={recipe.schedule} />
+      {recipe.plan && recipe.plan.length > 0 && (
+        <RecipeTimeline schedule={planToSchedule(recipe.plan)} />
       )}
       <div className="recipe-card-scroll">
         <table className="recipe-card-steps">

@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { POSTS } from "./posts";
 import { cranberrySauceRecipe } from "./posts/cranberry-sauce";
+import { planMinutes, planToSchedule } from "./components/recipe-timeline";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { BASE, pathFromLegacyHash, slugFromPath } from "./route";
@@ -55,26 +56,29 @@ describe("POSTS", () => {
   });
 });
 
-describe("cranberry sauce schedule", () => {
-  it("numbers every chart item with a step from the steps table", () => {
-    const schedule = cranberrySauceRecipe.schedule!;
-    const stepCount = cranberrySauceRecipe.steps.filter((s) => !("section" in s)).length;
-    for (const item of schedule) {
-      expect(item.step, item.label).toBeDefined();
-      expect(Number(item.step)).toBeGreaterThanOrEqual(1);
-      expect(Number(item.step)).toBeLessThanOrEqual(stepCount);
-    }
-    expect(new Set(schedule.map((i) => i.step)).size).toBe(stepCount);
-  });
-});
+describe("cranberry sauce plan", () => {
+  const plan = cranberrySauceRecipe.plan!;
+  const schedule = planToSchedule(plan);
 
-describe("cranberry sauce parallel work", () => {
+  it("numbers every chart item with a step from the steps table", () => {
+    const stepCount = cranberrySauceRecipe.steps.filter((s) => !("section" in s)).length;
+    expect(plan.map((s) => s.step)).toEqual(
+      Array.from({ length: stepCount }, (_, i) => String(i + 1)),
+    );
+  });
+
   it("runs some prep during the pot's waiting time", () => {
-    const schedule = cranberrySauceRecipe.schedule!;
     const waits = schedule.filter((i) => i.lane === "Pot" && i.passive);
     const prep = schedule.filter((i) => i.lane === "Prep");
-    const overlaps = prep.some((p) => waits.some((w) => p.start < w.end && w.start < p.end));
-    expect(overlaps).toBe(true);
+    expect(prep.some((p) => waits.some((w) => p.start < w.end && w.start < p.end))).toBe(true);
+  });
+
+  it("states times that match the computed plan", () => {
+    const total = planMinutes(plan);
+    expect(cranberrySauceRecipe.totalTime).toBe(`${total} min`);
+    const facts = Object.fromEntries(cranberrySauceRecipe.times!.map((t) => [t.label, t.value]));
+    const minutes = (label: string) => Number(facts[label].replace(" min", ""));
+    expect(minutes("Prep") + minutes("Cook") + minutes("Cool")).toBe(total);
   });
 });
 
@@ -114,7 +118,7 @@ describe("App", () => {
     const { container } = render(<App />);
     const facts = container.querySelector(".post-list-facts")!;
     expect([...facts.querySelectorAll("div")].map((d) => d.textContent)).toEqual([
-      "Total28 min",
+      "Total27 min",
       "Serves8 to 10",
     ]);
     expect(container.querySelector(".post-list-lede")).toBeNull();
