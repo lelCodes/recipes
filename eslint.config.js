@@ -3,4 +3,4 @@ import { globalIgnores } from "eslint/config";
 import lelcodes from "@lelcodes/ui/eslint";
 
 // dist-ssr holds the build-time prerender bundle.
-export default [...lelcodes, globalIgnores(["dist-ssr"])];
+export default [...lelcodes, globalIgnores(["dist-ssr", ".obsidian"])];

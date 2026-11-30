@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { Card, type CardProps } from "@lelcodes/ui";
+import { GanttChart } from "./GanttChart";
 import { planToSchedule, RecipeTimeline, type PlanHold, type PlanStep } from "../recipe-timeline";
 import "./recipe-card.css";
 
@@ -36,8 +37,21 @@ export interface RecipeStepSection {
 
 export type RecipeStep = RecipeActionStep | RecipeStepSection;
 
+export interface RecipePhoto {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  // Small caption under the photo, such as how it was edited.
+  credit?: ReactNode;
+}
+
 export interface Recipe {
   title: ReactNode;
+  // A short paragraph shown beside the photo. Without one, the ingredients
+  // take its place.
+  intro?: ReactNode;
+  photo?: RecipePhoto;
   totalTime?: string;
   times?: readonly RecipeTime[];
   servings?: string;
@@ -53,6 +67,10 @@ export interface Recipe {
 
 export interface RecipeCardProps extends Omit<CardProps, "heading" | "children"> {
   recipe: Recipe;
+  // False inside a page that already shows the recipe's title as its heading.
+  // The title then names the card for screen readers instead, and the card's
+  // subheadings start at `headingLevel`.
+  showTitle?: boolean;
 }
 
 function isGroup(item: RecipeIngredient): item is RecipeIngredientGroup {
@@ -70,8 +88,14 @@ function stepNumbers(steps: readonly RecipeStep[]) {
   return steps.map((s) => (isSection(s) ? "" : (s.label ?? String(++n))));
 }
 
-export function RecipeCard({ recipe, headingLevel = 2, className, ...props }: RecipeCardProps) {
-  const Sub = `h${Math.min(headingLevel + 1, 6)}` as "h3";
+export function RecipeCard({
+  recipe,
+  headingLevel = 2,
+  showTitle = true,
+  className,
+  ...props
+}: RecipeCardProps) {
+  const Sub = `h${Math.min(showTitle ? headingLevel + 1 : headingLevel, 6)}` as "h3";
   const numbers = stepNumbers(recipe.steps);
   const hasCheckpoints = recipe.steps.some((s) => !isSection(s) && s.checkpoint != null);
   const columns = hasCheckpoints ? 3 : 2;
@@ -79,10 +103,34 @@ export function RecipeCard({ recipe, headingLevel = 2, className, ...props }: Re
   const looseIngredients = recipe.ingredients.filter((i): i is ReactNode => !isGroup(i));
   const groups = recipe.ingredients.filter(isGroup);
 
+  const ingredientsBlock = (
+    <div className="recipe-card-ingredients-block">
+      <Sub className="recipe-card-subheading">Ingredients</Sub>
+      {looseIngredients.length > 0 && (
+        <ul className="recipe-card-ingredients">
+          {looseIngredients.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+      )}
+      {groups.map((g) => (
+        <div key={g.group} className="recipe-card-group">
+          <p className="recipe-card-group-name">{g.group}</p>
+          <ul className="recipe-card-ingredients">
+            {g.items.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <Card
+      aria-label={!showTitle && typeof recipe.title === "string" ? recipe.title : undefined}
       {...props}
-      heading={recipe.title}
+      heading={showTitle ? recipe.title : undefined}
       headingLevel={headingLevel}
       className={className ? `recipe-card ${className}` : "recipe-card"}
     >
@@ -109,29 +157,53 @@ export function RecipeCard({ recipe, headingLevel = 2, className, ...props }: Re
         </dl>
       )}
 
-      <Sub className="recipe-card-subheading">Ingredients</Sub>
-      {looseIngredients.length > 0 && (
-        <ul className="recipe-card-ingredients">
-          {looseIngredients.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      )}
-      {groups.map((g) => (
-        <div key={g.group} className="recipe-card-group">
-          <p className="recipe-card-group-name">{g.group}</p>
-          <ul className="recipe-card-ingredients">
-            {g.items.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      {/* No box on screens. In print, ingredients and the Gantt chart sit side
+          by side. */}
+      <div className="recipe-card-overview">
+        {recipe.photo || recipe.intro != null ? (
+          <div
+            className={[
+              "recipe-card-top",
+              recipe.photo && "recipe-card-top-photo",
+              recipe.intro == null && "recipe-card-top-no-intro",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            {recipe.intro != null && <div className="recipe-card-intro">{recipe.intro}</div>}
+            {(recipe.intro == null || recipe.photo) && (
+              <div className={recipe.intro != null ? "recipe-card-rest" : "recipe-card-lead"}>
+                {ingredientsBlock}
+              </div>
+            )}
+            {recipe.photo && (
+              <figure className="recipe-card-photo">
+                <img
+                  src={recipe.photo.src}
+                  alt={recipe.photo.alt}
+                  width={recipe.photo.width}
+                  height={recipe.photo.height}
+                  loading="lazy"
+                />
+                {recipe.photo.credit != null && (
+                  <figcaption className="recipe-card-photo-credit">
+                    {recipe.photo.credit}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+          </div>
+        ) : null}
+        {!recipe.photo && ingredientsBlock}
 
+        {recipe.plan && recipe.plan.length > 0 && (
+          <GanttChart>
+            <Sub className="recipe-card-subheading">Gantt chart</Sub>
+            <RecipeTimeline schedule={planToSchedule(recipe.plan)} />
+          </GanttChart>
+        )}
+      </div>
       <Sub className="recipe-card-subheading">Steps</Sub>
-      {recipe.plan && recipe.plan.length > 0 && (
-        <RecipeTimeline schedule={planToSchedule(recipe.plan)} />
-      )}
       <div className="recipe-card-scroll">
         <table className="recipe-card-steps">
           <thead>

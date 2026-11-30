@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cranberrySauce } from "./posts/cranberry-sauce";
+import { japaneseSweetPotatoCasserole } from "./posts/japanese-sweet-potato-casserole";
 import { render, routes, sitemap } from "./entry-server";
 import { headTags, isoDuration, pageMeta, recipeJsonLd, textOf } from "./seo";
 
@@ -39,19 +40,33 @@ describe("recipeJsonLd", () => {
 
   it("lists ingredients and steps as plain text", () => {
     expect(data.recipeIngredient).toContain("1+ cup orange juice with pulp");
-    expect(data.recipeInstructions).toHaveLength(14);
+    expect(data.recipeInstructions).toHaveLength(17);
     expect(data.recipeInstructions[0]).toEqual({
       "@type": "HowToStep",
-      text: "Rinse the cranberries and pick out any soft ones",
+      text: "Rinse the cranberries",
     });
-    expect(data.recipeInstructions[8].text).toContain("Watch for bubbling up and overflow");
+    expect(data.recipeInstructions[10].text).toContain(
+      "Lower the heat if it starts to bubble over",
+    );
+  });
+});
+
+describe("photo in Recipe data", () => {
+  it("points Recipe data and the share preview at the photo", () => {
+    const data = recipeJsonLd(japaneseSweetPotatoCasserole, japaneseSweetPotatoCasserole.recipe!);
+    const url = "https://lelcodes.github.io/recipes/images/japanese-sweet-potato-casserole.jpg";
+    expect(data.image).toEqual([url]);
+    expect(headTags(pageMeta(japaneseSweetPotatoCasserole))).toContain(
+      `<meta property="og:image" content="${url}" />`,
+    );
+    expect(recipeJsonLd(cranberrySauce, cranberrySauce.recipe!).image).toBeUndefined();
   });
 });
 
 describe("pageMeta and headTags", () => {
   it("gives each post its own title, summary, and canonical address", () => {
     const meta = pageMeta(cranberrySauce);
-    expect(meta.title).toBe("Cranberry Sauce | Recipes");
+    expect(meta.title).toBe("Cranberry Sauce | Cooking Crumbles");
     expect(meta.canonical).toBe("https://lelcodes.github.io/recipes/cranberry-sauce/");
     expect(meta.description.length).toBeLessThanOrEqual(160);
   });
@@ -71,9 +86,14 @@ describe("pageMeta and headTags", () => {
 
 describe("prerender", () => {
   it("renders every route, with the post page complete", () => {
-    expect(routes()).toEqual(["/recipes/", "/recipes/cranberry-sauce/"]);
+    expect(routes()).toEqual([
+      "/recipes/",
+      "/recipes/about/",
+      "/recipes/japanese-sweet-potato-casserole/",
+      "/recipes/cranberry-sauce/",
+    ]);
     const page = render("/recipes/cranberry-sauce/");
-    expect(page.title).toBe("Cranberry Sauce | Recipes");
+    expect(page.title).toBe("Cranberry Sauce | Cooking Crumbles");
     expect(page.html).toContain("recipe-timeline");
     expect(page.html).toContain("Rinse");
     expect(page.head).toContain('<script type="application/ld+json">');
@@ -86,7 +106,7 @@ describe("prerender", () => {
 
   it("renders the index without Recipe data", () => {
     const page = render("/recipes/");
-    expect(page.title).toBe("Recipes");
+    expect(page.title).toBe("Cooking Crumbles");
     expect(page.head).not.toContain("ld+json");
   });
 

@@ -1,13 +1,14 @@
 // Recipes. Copyright (C) 2026 lelCodes. Licensed under GPL-3.0-or-later; see LICENSE.
 
 import { isValidElement, type ReactNode } from "react";
+import siteDescription from "../recipe-md/site-description.md?raw";
 import type { Recipe, RecipeStep } from "./components/recipe-card";
 import type { Post } from "./posts";
-import { absoluteUrl, BASE, postHref } from "./route";
+import { ABOUT_PATH, absoluteUrl, BASE, postHref } from "./route";
 
-export const SITE_TITLE = "Recipes";
-export const SITE_DESCRIPTION =
-  "Recipes by Lauren Vu, each with a timeline of which steps to do at once.";
+export const SITE_TITLE = "Cooking Crumbles";
+// Source: recipe-md/site-description.md
+export const SITE_DESCRIPTION = siteDescription.trim();
 export const AUTHOR = "Lauren Vu";
 
 // Plain text of a node, for markup such as <strong>sugar</strong>.
@@ -47,7 +48,7 @@ export function recipeJsonLd(post: Post, recipe: Recipe) {
     author: { "@type": "Person", name: AUTHOR },
     datePublished: post.date,
     url: absoluteUrl(postHref(post.slug)),
-    ...(post.image && { image: [absoluteUrl(`${BASE}${post.image}`)] }),
+    ...(recipe.photo && { image: [absoluteUrl(recipe.photo.src)] }),
     ...(post.keywords && { keywords: post.keywords.join(", ") }),
     ...(post.category && { recipeCategory: post.category }),
     prepTime: isoDuration(timeOf(recipe, "Prep")),
@@ -70,16 +71,24 @@ export interface PageMeta {
   title: string;
   description: string;
   canonical: string;
+  image?: string;
   jsonLd?: object;
 }
 
-export function pageMeta(post: Post | undefined): PageMeta {
+export function pageMeta(post: Post | undefined, isAbout = false): PageMeta {
+  if (isAbout)
+    return {
+      title: `About | ${SITE_TITLE}`,
+      description: SITE_DESCRIPTION,
+      canonical: absoluteUrl(ABOUT_PATH),
+    };
   if (!post)
     return { title: SITE_TITLE, description: SITE_DESCRIPTION, canonical: absoluteUrl(BASE) };
   return {
     title: `${post.title} | ${SITE_TITLE}`,
     description: post.description,
     canonical: absoluteUrl(postHref(post.slug)),
+    image: post.recipe?.photo && absoluteUrl(post.recipe.photo.src),
     jsonLd: post.recipe && recipeJsonLd(post, post.recipe),
   };
 }
@@ -97,6 +106,7 @@ export function headTags(meta: PageMeta) {
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />`,
   ];
+  if (meta.image) tags.push(`<meta property="og:image" content="${escapeHtml(meta.image)}" />`);
   if (meta.jsonLd)
     tags.push(
       `<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, "\\u003c")}</script>`,

@@ -6,6 +6,9 @@
 export const BASE = "/recipes/";
 export const SITE_ORIGIN = "https://lelcodes.github.io";
 
+export const ABOUT_SLUG = "about";
+export const ABOUT_PATH = `${BASE}${ABOUT_SLUG}/`;
+
 export function postHref(slug: string) {
   return `${BASE}${slug}/`;
 }

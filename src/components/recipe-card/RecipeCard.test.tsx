@@ -165,7 +165,7 @@ describe("RecipeCard", () => {
     expect(action.querySelector("strong")!.textContent).toBe("cinnamon");
   });
 
-  it("draws the plan's timeline above the steps table when one is given", () => {
+  it("draws the plan's timeline in a Gantt chart section above the steps", () => {
     const { container } = render(
       <RecipeCard
         recipe={{
@@ -174,8 +174,11 @@ describe("RecipeCard", () => {
         }}
       />,
     );
-    const timeline = container.querySelector(".recipe-timeline")!;
-    expect(timeline.nextElementSibling!.className).toBe("recipe-card-scroll");
+    const gantt = container.querySelector("details.recipe-card-gantt")!;
+    expect(gantt.querySelector("summary")!.textContent).toBe("Gantt chart");
+    expect(gantt.querySelector(".recipe-timeline")).not.toBeNull();
+    expect(gantt.hasAttribute("open")).toBe(true);
+    expect(gantt.closest(".recipe-card-overview")!.nextElementSibling!.textContent).toBe("Steps");
   });
 
   it("omits the timeline when there is no plan", () => {
@@ -199,11 +202,72 @@ describe("RecipeCard", () => {
     expect(notes[0].parentElement!.className).toBe("recipe-card-action");
   });
 
+  it("hides its title inside a page that already shows it, keeping the card named", () => {
+    render(<RecipeCard recipe={cranberry} showTitle={false} />);
+    expect(screen.queryByRole("heading", { name: "Cranberry Sauce" })).toBeNull();
+    expect(screen.getByRole("region", { name: "Cranberry Sauce" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Ingredients", level: 2 })).toBeTruthy();
+  });
+
+  describe("top section", () => {
+    const photo = { src: "/p.jpg", alt: "Dish", credit: "Photo cleaned up with NoteGPT." };
+
+    it("puts the ingredients beside the photo when there is no paragraph", () => {
+      const { container } = render(<RecipeCard recipe={{ ...cranberry, photo }} />);
+      const top = container.querySelector(".recipe-card-top")!;
+      expect(top.className).toBe("recipe-card-top recipe-card-top-photo recipe-card-top-no-intro");
+      expect(top.querySelector(".recipe-card-lead .recipe-card-ingredients")).toBeTruthy();
+      expect(top.lastElementChild!.className).toBe("recipe-card-photo");
+      expect(screen.getAllByRole("heading", { name: "Ingredients" })).toHaveLength(1);
+    });
+
+    it("stacks the paragraph and ingredients on the left, beside the photo", () => {
+      const { container } = render(
+        <RecipeCard recipe={{ ...cranberry, photo, intro: <p>My favourite side.</p> }} />,
+      );
+      const top = container.querySelector(".recipe-card-top")!;
+      expect(top.className).toBe("recipe-card-top recipe-card-top-photo");
+      expect([...top.children].map((c) => c.className)).toEqual([
+        "recipe-card-intro",
+        "recipe-card-rest",
+        "recipe-card-photo",
+      ]);
+      expect(top.querySelector(".recipe-card-rest .recipe-card-ingredients")).toBeTruthy();
+      expect(screen.getAllByRole("heading", { name: "Ingredients" })).toHaveLength(1);
+    });
+
+    it("shows a paragraph without a photo in one column", () => {
+      const { container } = render(
+        <RecipeCard recipe={{ ...cranberry, intro: <p>Short story.</p> }} />,
+      );
+      expect(container.querySelector(".recipe-card-top")!.className).toBe("recipe-card-top");
+      expect(container.querySelector(".recipe-card-photo")).toBeNull();
+    });
+
+    it("skips the top section when there is neither", () => {
+      const { container } = render(<RecipeCard recipe={cranberry} />);
+      expect(container.querySelector(".recipe-card-top")).toBeNull();
+      expect(container.querySelectorAll(".recipe-card-ingredients")).toHaveLength(1);
+    });
+  });
+
   it("keeps a caller's class and attributes", () => {
     render(<RecipeCard recipe={cranberry} className="wide" id="r1" />);
     const region = screen.getByRole("region");
     expect(region.className).toBe("card recipe-card wide");
     expect(region.id).toBe("r1");
+  });
+});
+
+describe("recipe-card.css top layout", () => {
+  it("keeps the photo square beside the text, stacking on phones", () => {
+    expect(ruleBody(css, ":where(.recipe-card-photo img)")).toContain("aspect-ratio: 1 / 1");
+    const wide = ruleBody(css, ":where(.recipe-card-top-photo)");
+    expect(wide).toContain("grid-template-columns: minmax(0, 1fr) min(22rem, 40%)");
+    expect(wide).toMatch(/"intro photo"\s*"rest photo"/);
+    const phone = css.slice(css.indexOf("@media (max-width: 48rem)"));
+    expect(ruleBody(phone, ":where(.recipe-card-top-photo)")).toMatch(/"intro"\s*"photo"\s*"rest"/);
+    expect(ruleBody(phone, ":where(.recipe-card-top-no-intro)")).toMatch(/"photo"\s*"rest"/);
   });
 });
 
@@ -218,8 +282,8 @@ describe("recipe-card.css", () => {
     expect(ruleBody(css, ":where(.recipe-card-scroll)")).toContain("overflow-x: auto");
   });
 
-  it("keeps the card and each step row on one printed page", () => {
-    expect(ruleBody(css, ":where(.recipe-card)")).toContain("break-inside: avoid-page");
+  it("lets the card span printed pages while keeping each step row whole", () => {
+    expect(css).not.toContain("avoid-page");
     const print = css.slice(css.indexOf("@media print"));
     expect(ruleBody(print, ":where(.recipe-card-steps tr)")).toContain("break-inside: avoid");
   });
@@ -230,6 +294,13 @@ describe("recipe-card.css", () => {
     const mark = ruleBody(css, ":where(.recipe-card-action mark)");
     expect(mark).toContain("color-mix(in srgb, var(--accent)");
     expect(mark).toContain("border-radius: 999px");
+  });
+
+  it("marks times and temperatures with colour and the monospace face, not an underline", () => {
+    const rule = ruleBody(css, ":where(.recipe-card-action data)");
+    expect(rule).toContain("color: var(--accent)");
+    expect(rule).toContain("font-family: var(--mono");
+    expect(rule).not.toContain("underline");
   });
 
   it("draws step numbers in the accent colour", () => {

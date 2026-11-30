@@ -6,71 +6,31 @@
   color: var(--text);
 }
 
-.post-list {
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
+/* Print: the recipe only, across the full page. Navigation, the theme
+   switcher, the photo, and the intro paragraph stay on screen. */
+@media print {
+  .page {
+    max-width: none;
+    margin: 0;
+  }
 
-.post-list-item {
-  margin: 0 0 1rem;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--panel);
-}
+  /* Prefixed with .page so these win over page stylesheets loaded later. */
+  .page .back-nav,
+  .page .theme-bar,
+  .page .all-recipes,
+  .page .site-nav,
+  .page .credits,
+  .page .recipe-card-photo,
+  .page .recipe-card-intro {
+    display: none;
+  }
 
-.post-list-link {
-  color: var(--text-h);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
+  .page .recipe-card-top-photo {
+    display: block;
+  }
 
-.post-list-date {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 0.875rem;
+  /* A heading stays on the same page as what follows it. */
+  .page .recipe-card-subheading {
+    break-after: avoid;
+  }
 }
-
-.post-list-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  margin: 0.5rem 0 0;
-}
-
-.post-list-facts div {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.post-list-facts dt::after {
-  content: ":";
-}
-
-.post-list-facts dd {
-  margin: 0;
-  color: var(--text-h);
-  font-weight: 600;
-}
-
-.post-list-lede {
-  margin-top: 0.5rem;
-}
-
-.all-recipes {
-  display: inline-block;
-  margin: 1.5rem 0 1rem;
-  color: var(--accent);
-}
-
-/* The base sheet centres h1 and h2 for the index. A post reads left-aligned. */
-.post .blog-post-title,
-.post .blog-post-body h2 {
-  text-align: left;
-}
-
-.post .blog-post-title {
-  margin: 0 0 0.5rem;
-}
-

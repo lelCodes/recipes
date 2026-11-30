@@ -1,0 +1,11 @@
+.about-title {
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+.about p {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+  text-align: justify;
+  hyphens: auto;
+}

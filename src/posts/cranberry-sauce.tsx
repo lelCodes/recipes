@@ -42,15 +42,21 @@ export const cranberrySauceRecipe: Recipe = {
     {
       action: (
         <>
-          <mark>Rinse</mark> the <strong>cranberries</strong> and <mark>pick out</mark> any soft
-          ones
+          <mark>Rinse</mark> the <strong>cranberries</strong>
         </>
       ),
     },
     {
       action: (
         <>
-          <mark>Slice</mark> <strong>ginger</strong> into 2-3 coins
+          <mark>Pick out</mark> any soft <strong>cranberries</strong>
+        </>
+      ),
+    },
+    {
+      action: (
+        <>
+          <mark>Slice</mark> the <strong>ginger</strong> into 2-3 coins
         </>
       ),
     },
@@ -64,7 +70,7 @@ export const cranberrySauceRecipe: Recipe = {
     {
       action: (
         <>
-          <mark>Combine</mark> <strong>sugar</strong>, <strong>orange juice</strong>,{" "}
+          <mark>Combine</mark> the <strong>sugar</strong>, <strong>orange juice</strong>,{" "}
           <strong>cranberries</strong>, and <strong>ginger</strong> in a pot over low heat
         </>
       ),
@@ -80,7 +86,15 @@ export const cranberrySauceRecipe: Recipe = {
       checkpoint: "While the pot heats",
       action: (
         <>
-          <mark>Zest</mark> the <strong>lemon</strong>, and <mark>juice</mark> it if using
+          <mark>Zest</mark> the <strong>lemon</strong>
+        </>
+      ),
+    },
+    {
+      checkpoint: "While the pot heats",
+      action: (
+        <>
+          <mark>Juice</mark> the <strong>lemon</strong>, if using
         </>
       ),
     },
@@ -88,7 +102,7 @@ export const cranberrySauceRecipe: Recipe = {
       checkpoint: "When simmering",
       action: (
         <>
-          <mark>Add</mark> <strong>cinnamon</strong>
+          <mark>Add</mark> the <strong>cinnamon</strong>
         </>
       ),
     },
@@ -96,47 +110,53 @@ export const cranberrySauceRecipe: Recipe = {
       checkpoint: "When bubbling",
       action: (
         <>
-          <mark>Cover</mark> with lid
+          <mark>Cover</mark> with a lid
         </>
       ),
     },
     {
       checkpoint: "Intermittently",
-      note: "Watch for bubbling up and overflow. Lower the heat or crack the lid if it rises.",
       action: (
         <>
           <mark>Check</mark> whether the <strong>cranberries</strong> have burst
         </>
       ),
+      note: "Lower the heat if it starts to bubble over",
     },
     {
-      checkpoint: "After cranberries burst",
+      checkpoint: "After the cranberries burst",
       action: (
         <>
-          <mark>Taste and adjust</mark>: add <strong>orange juice</strong> or <strong>water</strong>{" "}
-          as needed, plus <strong>salt</strong> and extra <strong>sugar</strong> to taste
+          <mark>Taste</mark> the sauce
         </>
       ),
     },
     {
       action: (
         <>
-          <mark>Stir in</mark> <strong>lemon zest</strong>, and <strong>lemon juice</strong> if
-          using
+          <mark>Adjust</mark> with <strong>orange juice</strong> or <strong>water</strong>,{" "}
+          <strong>salt</strong>, and extra <strong>sugar</strong> as needed
         </>
       ),
     },
     {
       action: (
         <>
-          <mark>Remove</mark> from heat
+          <mark>Stir in</mark> the <strong>lemon zest</strong> and <strong>lemon juice</strong>
         </>
       ),
     },
     {
       action: (
         <>
-          <mark>Remove</mark> <strong>ginger</strong> slices
+          <mark>Remove</mark> from the heat
+        </>
+      ),
+    },
+    {
+      action: (
+        <>
+          <mark>Remove</mark> the <strong>ginger</strong> slices
         </>
       ),
     },
@@ -153,17 +173,17 @@ export const cranberrySauceRecipe: Recipe = {
   plan: [
     {
       id: "rinse",
-      step: "1",
+      step: "1-2",
       label: "Rinse and sort cranberries",
       lane: "Prep",
       minutes: 2,
       maxMinutes: 3,
       uses: ["counter"],
     },
-    { id: "slice", step: "2", label: "Slice ginger", lane: "Prep", minutes: 1, uses: ["counter"] },
+    { id: "slice", step: "3", label: "Slice ginger", lane: "Prep", minutes: 1, uses: ["counter"] },
     {
       id: "measure",
-      step: "3",
+      step: "4",
       label: "Measure sugar and juice",
       lane: "Prep",
       minutes: 1,
@@ -171,7 +191,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "combine",
-      step: "4",
+      step: "5",
       label: "Combine in pot",
       lane: "Pot",
       minutes: 1,
@@ -180,7 +200,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "heat",
-      step: "5",
+      step: "6",
       label: "Heat until simmering",
       lane: "Pot",
       minutes: 4,
@@ -191,7 +211,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "zest",
-      step: "6",
+      step: "7-8",
       label: "Zest and juice lemon",
       lane: "Prep",
       minutes: 2,
@@ -199,7 +219,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "cinnamon",
-      step: "7",
+      step: "9",
       label: "Add cinnamon",
       lane: "Pot",
       minutes: 1,
@@ -208,7 +228,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "cover",
-      step: "8",
+      step: "10",
       label: "Cover with lid",
       lane: "Pot",
       minutes: 1,
@@ -217,7 +237,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "simmer",
-      step: "9",
+      step: "11",
       label: "Simmer until berries burst",
       lane: "Pot",
       minutes: 11,
@@ -229,7 +249,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "taste",
-      step: "10",
+      step: "12-13",
       label: "Taste and adjust",
       lane: "Pot",
       minutes: 2,
@@ -238,7 +258,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "stir",
-      step: "11",
+      step: "14",
       label: "Stir in zest and juice",
       lane: "Pot",
       minutes: 1,
@@ -247,7 +267,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "off",
-      step: "12",
+      step: "15",
       label: "Remove from heat",
       lane: "Pot",
       minutes: 1,
@@ -256,7 +276,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "ginger",
-      step: "13",
+      step: "16",
       label: "Remove ginger",
       lane: "Pot",
       minutes: 1,
@@ -265,7 +285,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "cool",
-      step: "14",
+      step: "17",
       label: "Serve, or cool",
       lane: "Pot",
       minutes: 5,
@@ -292,7 +312,7 @@ export const cranberrySauce: Post = {
   category: "Sauce",
   body: (
     <>
-      <RecipeCard recipe={cranberrySauceRecipe} />
+      <RecipeCard recipe={cranberrySauceRecipe} showTitle={false} />
     </>
   ),
 };

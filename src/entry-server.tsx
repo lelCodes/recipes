@@ -6,22 +6,24 @@
 import { renderToString } from "react-dom/server";
 import App from "./App";
 import { findPost, POSTS } from "./posts";
-import { absoluteUrl, BASE, postHref, slugFromPath } from "./route";
+import { ABOUT_PATH, ABOUT_SLUG, absoluteUrl, BASE, postHref, slugFromPath } from "./route";
 import { headTags, pageMeta } from "./seo";
 
 export function routes() {
-  return [BASE, ...POSTS.map((p) => postHref(p.slug))];
+  return [BASE, ABOUT_PATH, ...POSTS.map((p) => postHref(p.slug))];
 }
 
 export function render(path: string) {
   const slug = slugFromPath(path);
-  const meta = pageMeta(slug ? findPost(slug) : undefined);
+  const isAbout = slug === ABOUT_SLUG;
+  const meta = pageMeta(slug && !isAbout ? findPost(slug) : undefined, isAbout);
   return { html: renderToString(<App path={path} />), title: meta.title, head: headTags(meta) };
 }
 
 export function sitemap() {
   const urls = [
     { loc: absoluteUrl(BASE), lastmod: POSTS[0]?.date },
+    { loc: absoluteUrl(ABOUT_PATH), lastmod: undefined },
     ...POSTS.map((p) => ({ loc: absoluteUrl(postHref(p.slug)), lastmod: p.date })),
   ];
   const entries = urls

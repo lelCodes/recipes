@@ -1,12 +1,12 @@
 # AI Usage
 
-**100% AI, 0% human**, by lines added since the baseline commit.
+**52.9% AI, 47.1% human**, by lines added since the baseline commit.
 
 | Measure | Lines added |
 |---|---|
 | **By Claude** | 2,953 |
-| **By the author** | 0 |
-| **Total since baseline** | 2,953 |
+| **By the author** | 2,630 |
+| **Total since baseline** | 5,583 |
 
 Baseline commit `909d9c0` (2026-11-28). Regenerate with `node scripts/ai-attribution.mjs`.
 
@@ -43,4 +43,4 @@ Baseline commit `909d9c0` (2026-11-28). Regenerate with `node scripts/ai-attribu
 - `playwright-report/**`
 - `test-results/**`
 
-_Generated 2026-11-30 01:56:50Z.
+_Generated 2026-11-30 04:41:11Z.

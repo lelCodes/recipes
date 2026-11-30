@@ -13,8 +13,12 @@ export interface PlanStep {
   // Number shown on the chart, matching the steps table.
   step: string;
   label: string;
-  // Display lane ("Prep", "Pot").
+  // Display lane ("Prep", "Large pot").
   lane: string;
+  // Appliance the lane belongs to ("Stove").
+  group?: string;
+  // Can wait well after the step before it (even a day). Drawn after a break.
+  afterBreak?: boolean;
   // Typical minutes. For a quick action, the minutes of hands-on time it
   // takes; it still draws as a dot.
   minutes: number;
@@ -84,6 +88,8 @@ export function planToSchedule(plan: readonly PlanStep[]): ScheduleItem[] {
     const t = times.get(s.id)!;
     return {
       lane: s.lane,
+      ...(s.group && { group: s.group }),
+      ...(s.afterBreak && { afterBreak: true }),
       step: s.step,
       label: s.label,
       start: t.start,

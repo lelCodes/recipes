@@ -5,6 +5,8 @@
    are filled and waiting bars are dashed, so the two stay distinct in
    black-and-white print. */
 :where(.recipe-timeline) {
+  /* Keep lane colours and key dots when printing. */
+  print-color-adjust: exact;
   margin: 0 0 1rem;
 }
 
@@ -15,23 +17,180 @@
 }
 
 :where(.recipe-timeline-chart) {
-  min-width: 48rem;
+  /* Room for a dot or label centred on the final minute. */
+  padding-right: 0.5rem;
+}
+
+/* Vertical timeline: phones, tablets (narrower than 1024px), and print.
+   The horizontal chart shows on wider screens. */
+:where(.recipe-timeline-vertical) {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  :where(.recipe-timeline-scroll) {
+    display: none;
+  }
+
+  :where(.recipe-timeline-vertical) {
+    display: block;
+  }
+}
+
+@media print {
+  :where(.recipe-timeline-scroll) {
+    display: none;
+  }
+
+  :where(.recipe-timeline-vertical) {
+    display: block;
+  }
+}
+
+:where(.recipe-timeline-vertical) {
+  /* The key and chart print together on one page. */
+  break-inside: avoid;
+}
+
+:where(.vt-heads) {
+  position: relative;
+  margin: 0 0 0.25rem;
+}
+
+:where(.vt-head) {
+  position: absolute;
+  bottom: 0;
+  translate: -50% 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-h);
+}
+
+:where(.vt-chart) {
+  position: relative;
+  font-size: 0.875rem;
+}
+
+:where(.vt-lane-dot) {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: -0.25rem;
+  border-radius: 50%;
+  background: var(--lane);
+}
+
+:where(.vt-tick) {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+:where(.vt-tick-label) {
+  width: 2.5rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:where(.vt-grid) {
+  margin-left: 0.25rem;
+  border-top: 1px dashed var(--border);
+}
+
+:where(.vt-break) {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%) rotate(90deg);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+:where(.vt-leaders) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+:where(.vt-bar) {
+  position: absolute;
+  z-index: 1;
+  width: 0.875rem;
+  box-sizing: border-box;
+  border: 2px solid var(--lane);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lane) 35%, var(--panel));
+}
+
+:where(.vt-bar-passive) {
+  background: color-mix(in srgb, var(--lane) 12%, var(--panel));
+  border-style: dashed;
+}
+
+:where(.vt-bar-instant) {
+  border-color: var(--text-h);
+  background: var(--lane);
+}
+
+:where(.vt-label) {
+  position: absolute;
+  right: 0;
+  color: var(--text-h);
+  line-height: 1.125rem;
 }
 
 :where(.recipe-timeline-row) {
   display: grid;
-  grid-template-columns: 4rem 1fr;
+  /* Sized to the longest lane name plus its dot, so no name wraps. */
+  grid-template-columns: calc(var(--lane-chars, 6) * 1ch + 1.5rem + var(--group-gutter)) 1fr;
   gap: 0.5rem;
   align-items: center;
 }
 
 :where(.recipe-timeline-lane-name) {
+  position: relative;
+  align-self: stretch;
+  padding-left: var(--group-gutter);
+  white-space: nowrap;
   color: var(--text-h);
   font-size: 0.875rem;
   font-weight: 600;
   display: flex;
   align-items: center;
   gap: 0.375rem;
+}
+
+/* A group (the pots on the stove) shows its name once, turned upright in a
+   narrow gutter, with a bracket joining its lanes. */
+:where(.recipe-timeline-group-name) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  box-sizing: border-box;
+  /* Turned 180°, so this left border draws on the right, beside the names. */
+  border-left: 2px solid var(--lane);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 :where(.recipe-timeline-lane-name)::before {
@@ -46,6 +205,13 @@
 :where(.recipe-timeline-track) {
   position: relative;
   height: 2.5rem;
+}
+
+/* Lanes paint above the callout zones, so a line passing a lower lane runs
+   behind its bars and stops at the edge of its own bar. */
+:where(.recipe-timeline-lane) {
+  position: relative;
+  z-index: 1;
 }
 
 /* Dashed vertical guide at each major tick. */
@@ -74,7 +240,7 @@
   top: 0.375rem;
   bottom: 0.375rem;
   box-sizing: border-box;
-  min-width: 1.5rem;
+  min-width: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,6 +329,35 @@
   background: color-mix(in srgb, var(--ansi-ui-yellow) 20%, var(--panel));
   color: var(--text-h);
   font-size: 0.75rem;
+  /* The chip wraps as a whole, never mid-phrase. */
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.125rem;
+}
+
+:where(.recipe-timeline-callout)::after {
+  content: "";
+  position: absolute;
+  left: -0.25rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+/* A dot where each line meets its own bar, so the line's owner is clear
+   where it passes other lanes. */
+:where(.recipe-timeline-callouts-above .recipe-timeline-callout)::after {
+  bottom: -0.25rem;
+}
+
+:where(.recipe-timeline-callouts-below .recipe-timeline-callout)::after {
+  top: -0.25rem;
+}
+
+:where(.recipe-timeline-callout-left)::after {
+  left: auto;
+  right: -0.25rem;
 }
 
 :where(.recipe-timeline-callout-left) {
@@ -207,8 +402,31 @@
   transform: translateX(-100%);
 }
 
+:where(.recipe-timeline-break-mark, .recipe-timeline-legend-break) {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-weight: 700;
+  letter-spacing: -0.1em;
+  color: var(--text-h);
+}
+
+/* Cut-axis mark where the steps after it can wait. */
+:where(.recipe-timeline-break-mark) {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  transform: translateX(-50%);
+  padding: 0 0.25rem;
+  background: var(--panel);
+  font-size: 0.875rem;
+}
+
 :where(.recipe-timeline-caption) {
-  margin-top: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
   font-size: 0.875rem;
 }
 
@@ -261,5 +479,11 @@
 
   :where(.recipe-timeline-callout) {
     border-color: CanvasText;
+  }
+}
+
+@media print {
+  :where(.vt-label) {
+    line-height: 1rem;
   }
 }

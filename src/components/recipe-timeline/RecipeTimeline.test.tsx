@@ -11,8 +11,14 @@ import {
   isInstant,
   labelOf,
   laneColor,
+  lanesOf,
   placeCallouts,
+  calloutOverhang,
+  tickInterval,
   ticksUpTo,
+  timeScale,
+  orderAnchors,
+  orderAnchorsRight,
   type ScheduleItem,
 } from "./schedule-layout";
 
@@ -50,8 +56,116 @@ describe("durations", () => {
 
 describe("ticksUpTo", () => {
   it("closes the axis with a tick at the end time", () => {
-    expect(ticksUpTo(28, 5)).toEqual([0, 5, 10, 15, 20, 25, 28]);
+    expect(ticksUpTo(29, 5)).toEqual([0, 5, 10, 15, 20, 25, 29]);
+    expect(ticksUpTo(28, 5)).toEqual([0, 5, 10, 15, 20, 28]);
     expect(ticksUpTo(30, 5)).toEqual([0, 5, 10, 15, 20, 25, 30]);
+    expect(ticksUpTo(56, 5)).toEqual([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 56]);
+    expect(ticksUpTo(56, 10)).toEqual([0, 10, 20, 30, 40, 56]);
+    // 4 minutes before the end is too close when 4rem of track covers 5 minutes.
+    expect(ticksUpTo(54, 5, 5)).toEqual([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 54]);
+  });
+});
+
+describe("lanesOf", () => {
+  const item = (lane: string, group?: string): ScheduleItem => ({
+    lane,
+    ...(group && { group }),
+    label: lane,
+    start: 0,
+    end: 1,
+  });
+
+  it("puts Prep first, then lanes by first use", () => {
+    expect(lanesOf([item("Oven"), item("Prep"), item("Assemble")]).map((l) => l.name)).toEqual([
+      "Prep",
+      "Oven",
+      "Assemble",
+    ]);
+  });
+
+  it("keeps a group's lanes together, sharing one colour, named once", () => {
+    const lanes = lanesOf([
+      item("Large pot", "Stove"),
+      item("Oven"),
+      item("Prep"),
+      item("Small pot", "Stove"),
+    ]);
+    expect(lanes.map((l) => l.name)).toEqual(["Prep", "Large pot", "Small pot", "Oven"]);
+    const [, large, small, oven] = lanes;
+    expect(large.colour).toBe(small.colour);
+    expect(oven.colour).not.toBe(large.colour);
+    expect([large.groupStart, small.groupStart]).toEqual([true, false]);
+  });
+});
+
+describe("orderAnchors", () => {
+  it("spaces points in order inside their ranges", () => {
+    expect(
+      orderAnchors(
+        [
+          { lo: 0, hi: 50 },
+          { lo: 0, hi: 50 },
+        ],
+        2,
+      ),
+    ).toEqual([0, 2]);
+  });
+
+  it("pulls earlier points left when a short range forces it", () => {
+    const a = orderAnchors(
+      [
+        { lo: 1, hi: 40 },
+        { lo: 1, hi: 40 },
+        { lo: 1, hi: 5 },
+      ],
+      2,
+    );
+    expect(a).toEqual([1, 3, 5]);
+  });
+});
+
+describe("orderAnchorsRight", () => {
+  it("places points as far right as the order allows", () => {
+    expect(
+      orderAnchorsRight(
+        [
+          { lo: 0, hi: 50 },
+          { lo: 0, hi: 50 },
+        ],
+        2,
+      ),
+    ).toEqual([48, 50]);
+  });
+});
+
+describe("timeScale", () => {
+  it("is a plain scale without a break", () => {
+    const scale = timeScale([{ lane: "Pot", label: "A", start: 0, end: 10 }], 10);
+    expect(scale.pct(5)).toBe(50);
+    expect(scale.breakAt).toBeUndefined();
+  });
+
+  it("shifts steps after a break past a gap and stops the axis at the break", () => {
+    const scale = timeScale(
+      [
+        { lane: "Oven", label: "Bake", start: 0, end: 20 },
+        { lane: "Oven", label: "Toast", start: 20, end: 30, afterBreak: true },
+      ],
+      30,
+    );
+    expect(scale.breakAt).toBe(20);
+    expect(scale.pct(20)).toBeLessThan(scale.pct(20, true));
+    expect(scale.pct(30, true)).toBeCloseTo(100);
+    expect(scale.breakWidthPct).toBeGreaterThan(0);
+  });
+});
+
+describe("tickInterval", () => {
+  it("widens the interval until minute labels are at least 4rem apart", () => {
+    expect(tickInterval(56, 60, 5)).toBe(5);
+    expect(tickInterval(56, 30, 5)).toBe(10);
+    expect(tickInterval(56, 10, 5)).toBe(30);
+    expect(tickInterval(0, 10, 5)).toBe(5);
   });
 });
 
@@ -122,6 +236,42 @@ describe("placeCallouts", () => {
       }
   });
 
+  it("keeps a crowded cluster at the right edge free of crossings", () => {
+    const items: ScheduleItem[] = [26, 27, 28, 29].map((m, i) => ({
+      lane: "Pot",
+      label: `Long label number ${i + 1}`,
+      start: m,
+      end: m + 1,
+    }));
+    const placed = placeCallouts(items, 30, 30);
+    const span = (p: (typeof placed)[number]) =>
+      p.facing === "right" ? [p.anchor, p.anchor + p.width] : [p.anchor - p.width, p.anchor];
+    for (const a of placed)
+      for (const b of placed) {
+        if (a === b) continue;
+        const [lo, hi] = span(b);
+        if (a.row > b.row) expect(lo < a.anchor && a.anchor < hi).toBe(false);
+      }
+  });
+
+  it("stairs a blocked right-edge cluster leftward with no overhang", () => {
+    const items: ScheduleItem[] = [24, 26, 28].map((m, i) => ({
+      lane: "Pot",
+      label: `A very long label for step ${i + 1}`,
+      start: m,
+      end: m + 1,
+    }));
+    const placed = placeCallouts(items, 30, 30);
+    expect(placed.every((p) => p.facing === "left")).toBe(true);
+    expect(placed.map((p) => p.row)).toEqual([0, 1, 2]);
+    expect(calloutOverhang(placed)).toBe(0);
+  });
+
+  it("reports no overhang when every label fits", () => {
+    const placed = placeCallouts([{ lane: "Pot", label: "A", start: 0, end: 2 }], 30, 40);
+    expect(calloutOverhang(placed)).toBe(0);
+  });
+
   it("faces a label left when that keeps it nearer the chart", () => {
     const placed = placeCallouts(
       [
@@ -142,6 +292,16 @@ describe("placeCallouts", () => {
     ];
     expect(rowsOf(items, 30, 20)).toEqual({ "Beta step": 0, "Alpha step": 1 });
     expect(rowsOf(items, 30, 80)).toEqual({ "Beta step": 0, "Alpha step": 0 });
+  });
+
+  it("uses the measured width when one is given", () => {
+    const items: ScheduleItem[] = [
+      { lane: "Pot", label: "Alpha step", start: 0, end: 1 },
+      { lane: "Pot", label: "Beta step", start: 4, end: 5 },
+    ];
+    const narrow = () => 2;
+    const rows = placeCallouts(items, 30, 20, 0, 10, narrow).map((p) => p.row);
+    expect(rows).toEqual([0, 0]);
   });
 
   it("places nothing on an empty chart", () => {
@@ -280,6 +440,20 @@ describe("RecipeTimeline", () => {
     ]);
   });
 
+  it("sizes the lane-name column to the longest lane name", () => {
+    const { container } = render(
+      <RecipeTimeline
+        schedule={[
+          { lane: "Pot", label: "A", start: 0, end: 5 },
+          { lane: "Small pan", label: "B", start: 0, end: 5 },
+        ]}
+      />,
+    );
+    const chart = container.querySelector<HTMLElement>(".recipe-timeline-chart")!;
+    expect(chart.style.getPropertyValue("--lane-chars")).toBe("9");
+    expect(ruleBody(css, ":where(.recipe-timeline-lane-name)")).toContain("white-space: nowrap");
+  });
+
   it("keeps a caller's class", () => {
     const { container } = render(<RecipeTimeline schedule={schedule} className="wide" />);
     expect(container.querySelector("figure")!.className).toBe("recipe-timeline wide");
@@ -311,7 +485,14 @@ describe("recipe-timeline.css", () => {
     expect(ruleBody(css, ":where(.recipe-timeline-callout-text)")).toContain("white-space: nowrap");
   });
 
-  it("scrolls the chart inside its own box on narrow screens", () => {
-    expect(ruleBody(css, ":where(.recipe-timeline-scroll)")).toContain("overflow-x: auto");
+  it("switches to the vertical timeline below 1024px and in print", () => {
+    expect(ruleBody(css, ":where(.recipe-timeline-vertical)")).toContain("display: none");
+    for (const query of ["@media (max-width: 63.99rem)", "@media print"]) {
+      const block = css.slice(css.indexOf(query));
+      expect(ruleBody(block, ":where(.recipe-timeline-scroll)"), query).toContain("display: none");
+      expect(ruleBody(block, ":where(.recipe-timeline-vertical)"), query).toContain(
+        "display: block",
+      );
+    }
   });
 });

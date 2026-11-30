@@ -1,0 +1,26 @@
+.all-recipes {
+  display: inline-block;
+  margin: 1.5rem 0 1rem;
+  color: var(--accent);
+}
+
+/* The base sheet centres h1 and h2 for the index. A post reads left-aligned. */
+.post .blog-post-title,
+.post .blog-post-body h2 {
+  text-align: left;
+}
+
+.post .blog-post-title {
+  margin: 0 0 0.5rem;
+}
+
+/* The base sheet zeroes every h2 margin, which would override the recipe
+   card's zero-specificity heading spacing. */
+.recipe-card-subheading {
+  margin: 1.5rem 0 0.5rem;
+  text-align: left;
+}
+
+.recipe-card-lead > .recipe-card-subheading:first-child {
+  margin-top: 0;
+}

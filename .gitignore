@@ -31,55 +31,14 @@ test-results
 
 .ai-attribution/snapshots/.tmp/
 
-# Recipe sources: the to-convert checklist.
-# Each line is a saved page, PDF, or note copied from elsewhere, kept out of the public repo.
-# Once every recipe in a source has a post, move its line to "Converted".
+# Recipe sources copied from other sites, kept out of the public repo.
+# sources/to-convert/ holds sources without a post yet, sources/converted/ the rest.
+/sources/
 
-# Converted
+# Working photos: originals and edit drafts. Only the chosen photo is copied
+# into public/images/ and published.
+/photos/
+.obsidian/workspace.json
 
-# To convert
-/bj-flavors.html
-/casa-marcela_2026-02-13.html
-/Chemical Component Comparison.html
-/chicken-congee-medium.html
-/chicken-congee.html
-/chicken-congee.pdf
-/chicken-marsala-instant-pot.pdf
-/chicken-recipes.html
-/chocolate-entrees.html
-/congee.md
-/epicurious/
-/instant-pot-chicken-mole.pdf
-/japanese-sweet-potato-recipes.html
-/joshua-weissman-chili-oil.pdf
-/korean-chicken-and-rice-porridge-dak-juk.html
-/korean-chicken-rice-porridge-print.pdf
-/leftover-friendsgiving.png
-/leftover.png
-/lomi-reddit.pdf
-/lomi-serious-eats.pdf
-/lomi2.pdf
-/marshmallow-pecan-sweet-potato-casserole.pdf
-/melon-bell-pepper-comparison.html
-/mole/
-/Old Fashioned Creamed Corn Recipe - blackpeoplesrecipes.com.pdf
-/Our Favorite Buttery Herb Stuffing - How Sweet Eats.pdf
-/pepper-comparison.html
-/pressure-cooker-mushroom-risotto-print.pdf
-/pressure-cooker-mushroom-risotto-recipe.html
-/recipes_2025-12-09.html
-/recipes_2026-02-13.html
-/recipes.pdf
-/rotisserie-chicken-broth.html
-/rotisserie-chicken-broth.pdf
-/serious-eats/
-/sichuan-chile-garlic-noodles.html
-/sichuan-chile-garlic-noodles.pdf
-/Southern Corn Casserole Recipe _ Paula Deen.pdf
-/sweet-potato-casserole.pdf
-/sweet-potato-comparison.html
-/sweet-potato-recipes.html
-/thanksgiving_recipes.html
-/thanksgiving_recipes.md
-/thanksgiving-recipes.html
-/tres-leches/
+# Obsidian vault settings (local editor state).
+/.obsidian/

@@ -1,5 +1,6 @@
 dist
 dist-ssr
+.obsidian
 coverage
 node_modules
 package-lock.json
@@ -12,3 +13,6 @@ AI-USAGE.md
 
 # Stylesheets are hand-formatted and linted by stylelint instead.
 **/*.css
+
+# User-written drafts, edited in Obsidian.
+recipe-md

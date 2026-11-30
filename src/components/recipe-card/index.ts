@@ -11,7 +11,9 @@ export {
   type RecipeCardProps,
   type RecipeIngredient,
   type RecipeIngredientGroup,
+  type RecipePhoto,
   type RecipeStep,
   type RecipeStepSection,
   type RecipeTime,
 } from "./RecipeCard";
+export { Temp } from "./Temp";
