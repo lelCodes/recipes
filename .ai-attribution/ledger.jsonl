@@ -38,3 +38,4 @@
 {"ts":"2026-11-29T22:20:17-06:00","file":"src/components/recipe-timeline/RecipeTimeline.tsx","tool":"Edit","added":0,"removed":3,"head":"a0e56f0","session":"dbf115d7-9854-4db8-87cb-3d426fcde4d8","kind":"code","snapshot":null}
 {"ts":"2026-11-29T22:22:51-06:00","file":"src/components/recipe-timeline/VerticalTimeline.tsx","tool":"Write","added":128,"removed":0,"head":"a0e56f0","session":"dbf115d7-9854-4db8-87cb-3d426fcde4d8","kind":"code","snapshot":null}
 {"ts":"2026-11-29T22:24:37-06:00","file":"src/components/recipe-timeline/VerticalTimeline.tsx","tool":"Edit","added":0,"removed":5,"head":"a0e56f0","session":"dbf115d7-9854-4db8-87cb-3d426fcde4d8","kind":"code","snapshot":null}
+{"ts":"2026-11-29T22:55:41-06:00","file":"recipe-md/cranberry-sauce.md","tool":"Write","added":7,"removed":1,"head":"70f6019","session":"dbf115d7-9854-4db8-87cb-3d426fcde4d8","kind":"code","snapshot":null}

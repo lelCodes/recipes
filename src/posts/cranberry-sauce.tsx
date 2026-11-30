@@ -5,6 +5,15 @@ import type { Post } from "./types";
 
 export const cranberrySauceRecipe: Recipe = {
   title: "Cranberry Sauce",
+  // Source text: recipe-md/cranberry-sauce.md
+  intro: (
+    <p>
+      For the first Thanksgiving I attended as an adult, I was asked to bring cranberry sauce. I
+      knew there had to be something better than the weird, canned, not jello cranberry sauce. I
+      started from a recipe online and have improved it over the years. The hardest part is picking
+      good cranberries...
+    </p>
+  ),
   totalTime: "27 min",
   servings: "8 to 10",
   times: [
