@@ -170,6 +170,9 @@ export const cranberrySauceRecipe: Recipe = {
   ],
   // Planner-ready steps: durations, dependencies, and equipment. Minutes are
   // computed by schedulePlan(); prep listed after a waiting step fills it.
+  notes: [
+    "Add the lemon zest and juice right before taking the pot off the heat, or the flavor will be lost.",
+  ],
   plan: [
     {
       id: "rinse",

@@ -65,7 +65,8 @@ function Callouts({
         className="recipe-timeline-zone"
         style={{
           marginTop: offset ? `-${offset}rem` : undefined,
-          height: `${(Math.max(...placed.map((p) => p.row)) + 1) * ROW_REM + 0.25 + offset}rem`,
+          // Below, a chip under the outermost label needs one more row.
+          height: `${(Math.max(...placed.map((p) => p.row + (side === "below" && p.item.note ? 1 : 0))) + 1) * ROW_REM + 0.25 + offset}rem`,
         }}
       >
         {placed.map((p) => (

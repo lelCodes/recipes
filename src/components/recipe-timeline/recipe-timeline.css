@@ -372,6 +372,19 @@
   padding-right: 0.75rem;
 }
 
+:where(.recipe-timeline-callout-text .recipe-timeline-note) {
+  /* The chip sits on its own row under the label, lined up with its text. */
+  position: absolute;
+  top: calc(100% + 0.125rem);
+  left: 0.75rem;
+  margin: 0;
+}
+
+:where(.recipe-timeline-callout-left .recipe-timeline-callout-text .recipe-timeline-note) {
+  left: auto;
+  right: 0.75rem;
+}
+
 :where(.recipe-timeline-callout-left .recipe-timeline-callout-text)::before {
   left: auto;
   right: 0;

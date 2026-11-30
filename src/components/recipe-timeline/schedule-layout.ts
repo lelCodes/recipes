@@ -170,16 +170,25 @@ export function placeInStepOrder(
   const anchorOf = anchorPct ?? ((item: ScheduleItem) => pct((item.start + item.end) / 2));
   const ordered = [...items].sort((a, b) => stepNumber(a) - stepNumber(b) || a.start - b.start);
   const n = ordered.length;
+  // A warning chip takes its own row under its label, so the step numbers
+  // stay in one readable column. Below, later labels move down one row.
+  // Above (rows count up from the chart), the noted label and every earlier
+  // one move up one row.
+  const noted = ordered.map((item) => (item.note ? 1 : 0));
+  const notedBefore = (i: number) => noted.slice(0, i).reduce<number>((a, b) => a + b, 0);
+  const notedFrom = (i: number) => noted.slice(i).reduce<number>((a, b) => a + b, 0);
   return ordered.map((item, i) => {
     const text = calloutText(item, total);
     const anchor = anchorOf(item);
-    const width = (widthRem(text, item.note) / trackRem) * 100;
+    const chipRem = item.note ? widthRem(item.note) + 1.75 : 0;
+    const width = (Math.max(widthRem(text), chipRem) / trackRem) * 100;
     // Above, text always faces right, and RecipeTimeline reserves room for a
     // label too long for the space left (see calloutOverhang). Below, text
     // faces left unless it would run off the chart's left side.
     const facing: "left" | "right" =
       side === "above" || anchor - width < -underhangPct ? "right" : "left";
-    return { item, text, anchor, width, row: side === "above" ? n - 1 - i : i, facing };
+    const row = side === "above" ? n - 1 - i + notedFrom(i) : i + notedBefore(i);
+    return { item, text, anchor, width, row, facing };
   });
 }
 
