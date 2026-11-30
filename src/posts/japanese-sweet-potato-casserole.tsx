@@ -157,8 +157,8 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
       checkpoint: "When the butter stops popping",
       action: (
         <>
-          <mark>Pour</mark> the <strong>brown butter</strong> into a heatproof bowl to prevent
-          burning
+          <mark>Pour</mark> the <strong>brown butter</strong> into a heatproof bowl so it does not
+          burn
         </>
       ),
     },
@@ -173,7 +173,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     {
       action: (
         <>
-          <mark>Let</mark> the <strong>potatoes</strong> steam dry for{" "}
+          <mark>Let</mark> the <strong>potatoes</strong> sit in the colander for{" "}
           <data value="1 min">1 minute</data>
         </>
       ),
@@ -304,16 +304,16 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "season",
-      step: "8-10",
+      step: "8a-8c",
       label: "Zest, grate, and chop",
       lane: "Prep",
       minutes: 4,
       uses: ["counter"],
     },
-    { id: "grease", step: "11", label: "Grease pan", lane: "Prep", minutes: 1 },
+    { id: "grease", step: "8d", label: "Grease pan", lane: "Prep", minutes: 1 },
     {
       id: "butter",
-      step: "12",
+      step: "8e",
       label: "Brown the butter",
       lane: "Small pot",
       group: "Stove",
@@ -323,8 +323,8 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "pour",
-      step: "13",
-      label: "Pour off the brown butter",
+      step: "9",
+      label: "Pour the butter into a bowl",
       lane: "Small pot",
       group: "Stove",
       minutes: 1,
@@ -333,8 +333,8 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "drain",
-      step: "14-15",
-      label: "Drain and steam dry",
+      step: "10-11",
+      label: "Drain and let sit",
       lane: "Large pot",
       group: "Stove",
       minutes: 2,
@@ -342,7 +342,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "mash",
-      step: "16",
+      step: "12",
       label: "Mash with brown butter",
       lane: "Large pot",
       group: "Stove",
@@ -351,7 +351,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "mix",
-      step: "17",
+      step: "13",
       label: "Stir in cream and seasoning",
       lane: "Large pot",
       group: "Stove",
@@ -360,7 +360,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "pan",
-      step: "18-19",
+      step: "14-15",
       label: "Fill pan, top with nuts",
       lane: "Assemble",
       minutes: 2,
@@ -368,7 +368,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "bake",
-      step: "20",
+      step: "16",
       label: "Bake",
       lane: "Oven",
       minutes: 15,
@@ -379,7 +379,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     },
     {
       id: "toast",
-      step: "21-22",
+      step: "17-18",
       label: "Top with marshmallows, toast",
       lane: "Oven",
       minutes: 10,
@@ -402,7 +402,7 @@ export const japaneseSweetPotatoCasserole: Post = {
   date: "2026-11-29",
   recipe: japaneseSweetPotatoCasseroleRecipe,
   description:
-    "Japanese sweet potato casserole with brown butter, cream, orange zest, nutmeg, and rosemary under marshmallows, with a timeline of what to do while it boils.",
+    "Japanese sweet potato casserole with brown butter, cream, orange zest, nutmeg, and rosemary under marshmallows, with a timeline of what to do while the potatoes boil.",
   keywords: [
     "Japanese sweet potato casserole",
     "satsumaimo",

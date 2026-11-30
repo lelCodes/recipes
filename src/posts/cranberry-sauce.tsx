@@ -14,11 +14,11 @@ export const cranberrySauceRecipe: Recipe = {
       good cranberries...
     </p>
   ),
-  totalTime: "27 min",
+  totalTime: "28 min",
   servings: "8 to 10",
   times: [
     { label: "Prep", value: "4 min" },
-    { label: "Cook", value: "18 min" },
+    { label: "Cook", value: "19 min" },
     { label: "Cool", value: "5 min" },
   ],
   ingredients: [
@@ -65,7 +65,7 @@ export const cranberrySauceRecipe: Recipe = {
     {
       action: (
         <>
-          <mark>Slice</mark> the <strong>ginger</strong> into 2-3 coins
+          <mark>Cut</mark> the <strong>ginger</strong> into 2-3 thin slices
         </>
       ),
     },
@@ -108,7 +108,7 @@ export const cranberrySauceRecipe: Recipe = {
       ),
     },
     {
-      checkpoint: "When simmering",
+      checkpoint: "Once it simmers",
       action: (
         <>
           <mark>Add</mark> the <strong>cinnamon</strong>
@@ -116,7 +116,7 @@ export const cranberrySauceRecipe: Recipe = {
       ),
     },
     {
-      checkpoint: "When bubbling",
+      checkpoint: "When it starts bubbling",
       action: (
         <>
           <mark>Cover</mark> with a lid
@@ -124,7 +124,7 @@ export const cranberrySauceRecipe: Recipe = {
       ),
     },
     {
-      checkpoint: "Intermittently",
+      checkpoint: "Every few minutes",
       action: (
         <>
           <mark>Check</mark> whether the <strong>cranberries</strong> have burst
@@ -172,7 +172,7 @@ export const cranberrySauceRecipe: Recipe = {
     {
       action: (
         <>
-          <mark>Serve</mark>, or cool first
+          <mark>Serve</mark> warm, or let it cool first
         </>
       ),
     },
@@ -192,7 +192,7 @@ export const cranberrySauceRecipe: Recipe = {
       maxMinutes: 3,
       uses: ["counter"],
     },
-    { id: "slice", step: "3", label: "Slice ginger", lane: "Prep", minutes: 1, uses: ["counter"] },
+    { id: "slice", step: "3", label: "Cut ginger", lane: "Prep", minutes: 1, uses: ["counter"] },
     {
       id: "measure",
       step: "4",
@@ -223,15 +223,15 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "zest",
-      step: "7-8",
-      label: "Zest and juice lemon",
+      step: "7a-7b",
+      label: "Zest and juice the lemon",
       lane: "Prep",
       minutes: 2,
       uses: ["counter"],
     },
     {
       id: "cinnamon",
-      step: "9",
+      step: "8",
       label: "Add cinnamon",
       lane: "Pot",
       minutes: 1,
@@ -240,8 +240,8 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "cover",
-      step: "10",
-      label: "Cover with lid",
+      step: "9",
+      label: "Cover with a lid",
       lane: "Pot",
       minutes: 1,
       quick: true,
@@ -249,7 +249,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "simmer",
-      step: "11",
+      step: "10",
       label: "Simmer until berries burst",
       lane: "Pot",
       minutes: 11,
@@ -261,7 +261,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "taste",
-      step: "12-13",
+      step: "11-12",
       label: "Taste and adjust",
       lane: "Pot",
       minutes: 2,
@@ -270,7 +270,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "stir",
-      step: "14",
+      step: "13",
       label: "Stir in zest and juice",
       lane: "Pot",
       minutes: 1,
@@ -279,7 +279,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "off",
-      step: "15",
+      step: "14",
       label: "Remove from heat",
       lane: "Pot",
       minutes: 1,
@@ -288,7 +288,7 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "ginger",
-      step: "16",
+      step: "15",
       label: "Remove ginger",
       lane: "Pot",
       minutes: 1,
@@ -297,12 +297,13 @@ export const cranberrySauceRecipe: Recipe = {
     },
     {
       id: "cool",
-      step: "17",
-      label: "Serve, or cool",
-      lane: "Pot",
+      step: "16",
+      label: "Serve or let cool",
+      lane: "Serve",
       minutes: 5,
       passive: true,
-      after: ["off"],
+      afterBreak: true,
+      after: ["ginger"],
     },
   ],
   // Keeps at room temperature for up to 2 hours, so it can finish well before
@@ -319,7 +320,7 @@ export const cranberrySauce: Post = {
   date: "2026-11-28",
   recipe: cranberrySauceRecipe,
   description:
-    "Homemade cranberry sauce with orange juice, cinnamon, ginger, and lemon, with a timeline of what to prep while it simmers. Ready in 27 minutes.",
+    "Homemade cranberry sauce with orange juice, cinnamon, ginger, and lemon, with a timeline of what to prep while it simmers. Ready in 28 minutes.",
   keywords: ["cranberry sauce", "homemade cranberry sauce", "Thanksgiving", "orange", "ginger"],
   category: "Sauce",
   body: (

@@ -6,6 +6,7 @@ import App from "./App";
 import { POSTS } from "./posts";
 import { ABOUT_PARAGRAPHS } from "./pages/about/about-text";
 import { textOf } from "./seo";
+import { stepLabels } from "./components/recipe-card/checkpoint-spans";
 import { planMinutes, planToSchedule } from "./components/recipe-timeline";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -64,12 +65,15 @@ describe.each(POSTS.filter((p) => p.recipe?.plan).map((p) => [p.slug, p.recipe!]
     const schedule = planToSchedule(plan);
 
     it("covers every table step exactly once, by number or range", () => {
-      const stepCount = recipe.steps.filter((s) => !("section" in s)).length;
+      // Table labels in order: "1", "2", ... with lettered parts like "8a".
+      const labels = stepLabels(recipe.steps)
+        .map((l) => l.label)
+        .filter(Boolean);
       const covered = plan.flatMap((s) => {
-        const [from, to = from] = s.step.split("-").map(Number);
-        return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+        const [from, to = from] = s.step.split("-");
+        return labels.slice(labels.indexOf(from), labels.indexOf(to) + 1);
       });
-      expect(covered).toEqual(Array.from({ length: stepCount }, (_, i) => i + 1));
+      expect(covered).toEqual(labels);
     });
 
     it("runs some hands-on work during waiting time", () => {
@@ -140,7 +144,7 @@ describe("App", () => {
       const item = screen.getByRole("link", { name: title }).closest("li")!;
       return [...item.querySelectorAll(".post-list-facts div")].map((d) => d.textContent);
     };
-    expect(factsOf("Cranberry Sauce")).toEqual(["Total27 min", "Serves8 to 10"]);
+    expect(factsOf("Cranberry Sauce")).toEqual(["Total28 min", "Serves8 to 10"]);
     expect(factsOf("Japanese Sweet Potato Casserole")).toEqual(["Total60 min", "Serves6 to 8"]);
     expect(container.querySelector(".post-list-lede")).toBeNull();
   });

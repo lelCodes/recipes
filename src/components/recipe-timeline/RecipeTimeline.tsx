@@ -20,6 +20,8 @@ import {
   type ScheduleItem,
 } from "./schedule-layout";
 import { useLabelWidth, useTrackRem } from "./measure";
+import { labelSides } from "./label-sides";
+
 import { VerticalTimeline } from "./VerticalTimeline";
 import "./recipe-timeline.css";
 
@@ -115,7 +117,10 @@ export function RecipeTimeline({
   // The top half of the lanes label upward and the rest downward, so labels
   // split between the two sides instead of crowding one.
   const laneIndex = (name: string) => lanes.findIndex((l) => l.name === name);
-  const labelsAbove = new Set(lanes.slice(0, Math.ceil(lanes.length / 2)).map((l) => l.name));
+  const lanesAbove = new Set(lanes.slice(0, Math.ceil(lanes.length / 2)).map((l) => l.name));
+  // When one side has more than twice the other's labels, the earliest
+  // steps below move up (or the latest above move down) to cut empty rows.
+  const isAbove = labelSides(schedule, (s) => lanesAbove.has(s.lane), "lopsided");
   const widthRem = useLabelWidth(trackRef);
   // Labels attach near the start of their bar, at points that rise in step
   // order, at least 0.5rem apart where the bars allow; a dot attaches at its
@@ -133,14 +138,14 @@ export function RecipeTimeline({
   const attachOf = new Map<ScheduleItem, number>();
   for (const above of [true, false]) {
     const side = schedule
-      .filter((s) => labelsAbove.has(s.lane) === above)
+      .filter((s) => isAbove.has(s) === above)
       .sort((x, y) => stepNumber(x) - stepNumber(y) || x.start - y.start);
     const points = (above ? orderAnchors : orderAnchorsRight)(side.map(rangeOf), remPct(0.5));
     side.forEach((s, i) => attachOf.set(s, points[i]));
   }
   const anchorPct = (s: ScheduleItem) => attachOf.get(s) ?? pct(s.start, s.afterBreak);
   const above = placeInStepOrder(
-    schedule.filter((s) => labelsAbove.has(s.lane)),
+    schedule.filter((s) => isAbove.has(s)),
     total,
     "above",
     trackRem,
@@ -148,7 +153,7 @@ export function RecipeTimeline({
     anchorPct,
   );
   const below = placeInStepOrder(
-    schedule.filter((s) => !labelsAbove.has(s.lane)),
+    schedule.filter((s) => !isAbove.has(s)),
     total,
     "below",
     trackRem,

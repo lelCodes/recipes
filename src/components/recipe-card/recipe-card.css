@@ -208,6 +208,18 @@
   font-weight: 600;
 }
 
+:where(.recipe-card-number) {
+  vertical-align: top;
+}
+
+:where(.recipe-card-part) {
+  width: 1.5rem;
+  padding-right: 0;
+  color: var(--accent);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-weight: 600;
+}
+
 :where(.recipe-card-checkpoint) {
   width: 25%;
   font-style: italic;

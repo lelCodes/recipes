@@ -2,7 +2,7 @@
 
 import { type ReactNode } from "react";
 import { Card, type CardProps } from "@lelcodes/ui";
-import { checkpointSpans } from "./checkpoint-spans";
+import { checkpointSpans, stepLabels } from "./checkpoint-spans";
 import { GanttChart } from "./GanttChart";
 import { planToSchedule, RecipeTimeline, type PlanHold, type PlanStep } from "../recipe-timeline";
 import "./recipe-card.css";
@@ -84,11 +84,6 @@ function isSection(step: RecipeStep): step is RecipeStepSection {
 
 // Numbering skips section rows and labelled steps, so "1a / OR 1b" then "2"
 // reads the way a cook expects.
-function stepNumbers(steps: readonly RecipeStep[]) {
-  let n = 0;
-  return steps.map((s) => (isSection(s) ? "" : (s.label ?? String(++n))));
-}
-
 export function RecipeCard({
   recipe,
   headingLevel = 2,
@@ -97,10 +92,11 @@ export function RecipeCard({
   ...props
 }: RecipeCardProps) {
   const Sub = `h${Math.min(showTitle ? headingLevel + 1 : headingLevel, 6)}` as "h3";
-  const numbers = stepNumbers(recipe.steps);
   const hasCheckpoints = recipe.steps.some((s) => !isSection(s) && s.checkpoint != null);
   const spans = checkpointSpans(recipe.steps);
-  const columns = hasCheckpoints ? 3 : 2;
+  const numbers = stepLabels(recipe.steps);
+  const hasParts = spans.some((n) => n > 1);
+  const columns = (hasCheckpoints ? 3 : 2) + (hasParts ? 1 : 0);
   const hasFacts = recipe.totalTime || recipe.servings || recipe.times?.length;
   const looseIngredients = recipe.ingredients.filter((i): i is ReactNode => !isGroup(i));
   const groups = recipe.ingredients.filter(isGroup);
@@ -212,6 +208,7 @@ export function RecipeCard({
             <tr>
               <th scope="col">Step</th>
               {hasCheckpoints && <th scope="col">When</th>}
+              {hasParts && <th scope="col" aria-label="Part" />}
               <th scope="col">Action</th>
             </tr>
           </thead>
@@ -225,7 +222,14 @@ export function RecipeCard({
                 </tr>
               ) : (
                 <tr key={i}>
-                  <td className="recipe-card-number">{numbers[i]}</td>
+                  {spans[i] > 0 && (
+                    <td
+                      className="recipe-card-number"
+                      rowSpan={spans[i] > 1 ? spans[i] : undefined}
+                    >
+                      {numbers[i].number}
+                    </td>
+                  )}
                   {hasCheckpoints && spans[i] > 0 && (
                     <td
                       className="recipe-card-checkpoint"
@@ -234,6 +238,7 @@ export function RecipeCard({
                       {s.checkpoint}
                     </td>
                   )}
+                  {hasParts && <td className="recipe-card-part">{numbers[i].part}</td>}
                   <td className="recipe-card-action">
                     {s.action}
                     {s.note != null && <span className="recipe-card-note">⚠ {s.note}</span>}

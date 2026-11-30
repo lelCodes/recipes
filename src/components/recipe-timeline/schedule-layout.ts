@@ -145,9 +145,11 @@ export function orderAnchorsRight(ranges: readonly { lo: number; hi: number }[],
 }
 
 // First step number of a label ("4-5" gives 4), for ordering.
+// Sort key for a step label: "8" is 8, a lettered part "8b" is 8.02.
 export function stepNumber(item: ScheduleItem) {
-  const n = Number.parseInt(item.step ?? "", 10);
-  return Number.isNaN(n) ? Number.POSITIVE_INFINITY : n;
+  const m = /^(\d+)([a-z])?/.exec(item.step ?? "");
+  if (!m) return Number.POSITIVE_INFINITY;
+  return Number(m[1]) + (m[2] ? (m[2].charCodeAt(0) - 96) / 100 : 0);
 }
 
 // One label per row in step order, so the labels read top to bottom as 1, 2,

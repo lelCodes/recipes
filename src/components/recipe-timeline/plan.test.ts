@@ -134,9 +134,9 @@ describe("cranberry sauce plan", () => {
       stir: [21, 22],
       off: [22, 22],
       ginger: [23, 23],
-      cool: [22, 27],
+      cool: [23, 28],
     });
-    expect(planMinutes(plan)).toBe(27);
+    expect(planMinutes(plan)).toBe(28);
   });
 
   it("keeps a hold time for multi-dish planning", () => {

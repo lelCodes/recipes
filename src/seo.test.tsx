@@ -34,7 +34,7 @@ describe("recipeJsonLd", () => {
     expect(data.name).toBe("Cranberry Sauce");
     expect(data.author).toEqual({ "@type": "Person", name: "Lauren Vu" });
     expect(data.url).toBe("https://lelcodes.github.io/recipes/cranberry-sauce/");
-    expect([data.prepTime, data.cookTime, data.totalTime]).toEqual(["PT4M", "PT18M", "PT27M"]);
+    expect([data.prepTime, data.cookTime, data.totalTime]).toEqual(["PT4M", "PT19M", "PT28M"]);
     expect(data.recipeYield).toBe("8 to 10 servings");
   });
 
