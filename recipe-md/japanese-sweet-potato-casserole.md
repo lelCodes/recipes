@@ -7,3 +7,4 @@ While making sweet potato casserole, I wondered what would happen if I used Japa
 - I prefer walnuts over pecans here, but both are delicious.
 - My husband suggested using ginger to elevate the dish. I will have to try that next time.
 - Fresh rosemary is preferred, but dried rosemary also works well.
+- Thyme is another good herb to add.

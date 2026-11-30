@@ -236,6 +236,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     "My husband suggested using ginger to elevate the dish. I will have to try that next time.",
     "Serve with maple syrup for extra sweetness.",
     "Fresh rosemary is preferred, but dried rosemary also works well.",
+    "Thyme is another good herb to add.",
   ],
   // Planner-ready steps. Minutes are computed by schedulePlan(); prep listed
   // after a waiting step fills it.
