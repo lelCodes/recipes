@@ -211,6 +211,7 @@
 :where(.recipe-card-checkpoint) {
   width: 25%;
   font-style: italic;
+  vertical-align: top;
 }
 
 :where(.recipe-card-section th) {

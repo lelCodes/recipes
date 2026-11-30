@@ -235,6 +235,7 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     "I prefer walnuts over pecans here, but both are delicious.",
     "My husband suggested using ginger to elevate the dish. I will have to try that next time.",
     "Serve with maple syrup for extra sweetness.",
+    "Fresh rosemary is preferred, but dried rosemary also works well.",
   ],
   // Planner-ready steps. Minutes are computed by schedulePlan(); prep listed
   // after a waiting step fills it.

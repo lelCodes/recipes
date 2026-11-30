@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { Card, type CardProps } from "@lelcodes/ui";
+import { checkpointSpans } from "./checkpoint-spans";
 import { GanttChart } from "./GanttChart";
 import { planToSchedule, RecipeTimeline, type PlanHold, type PlanStep } from "../recipe-timeline";
 import "./recipe-card.css";
@@ -98,6 +99,7 @@ export function RecipeCard({
   const Sub = `h${Math.min(showTitle ? headingLevel + 1 : headingLevel, 6)}` as "h3";
   const numbers = stepNumbers(recipe.steps);
   const hasCheckpoints = recipe.steps.some((s) => !isSection(s) && s.checkpoint != null);
+  const spans = checkpointSpans(recipe.steps);
   const columns = hasCheckpoints ? 3 : 2;
   const hasFacts = recipe.totalTime || recipe.servings || recipe.times?.length;
   const looseIngredients = recipe.ingredients.filter((i): i is ReactNode => !isGroup(i));
@@ -224,7 +226,14 @@ export function RecipeCard({
               ) : (
                 <tr key={i}>
                   <td className="recipe-card-number">{numbers[i]}</td>
-                  {hasCheckpoints && <td className="recipe-card-checkpoint">{s.checkpoint}</td>}
+                  {hasCheckpoints && spans[i] > 0 && (
+                    <td
+                      className="recipe-card-checkpoint"
+                      rowSpan={spans[i] > 1 ? spans[i] : undefined}
+                    >
+                      {s.checkpoint}
+                    </td>
+                  )}
                   <td className="recipe-card-action">
                     {s.action}
                     {s.note != null && <span className="recipe-card-note">⚠ {s.note}</span>}
