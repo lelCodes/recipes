@@ -59,7 +59,9 @@ describe("photo in Recipe data", () => {
     expect(headTags(pageMeta(japaneseSweetPotatoCasserole))).toContain(
       `<meta property="og:image" content="${url}" />`,
     );
-    expect(recipeJsonLd(cranberrySauce, cranberrySauce.recipe!).image).toBeUndefined();
+    expect(recipeJsonLd(cranberrySauce, cranberrySauce.recipe!).image).toEqual([
+      "https://lelcodes.github.io/recipes/images/cranberry-sauce.jpg",
+    ]);
   });
 });
 

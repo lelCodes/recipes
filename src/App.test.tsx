@@ -8,7 +8,7 @@ import { ABOUT_PARAGRAPHS } from "./pages/about/about-text";
 import { textOf } from "./seo";
 import { stepLabels } from "./components/recipe-card/checkpoint-spans";
 import { planMinutes, planToSchedule } from "./components/recipe-timeline";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { BASE, pathFromLegacyHash, slugFromPath } from "./route";
 import {
@@ -166,9 +166,21 @@ describe("App", () => {
     render(<App path="/recipes/japanese-sweet-potato-casserole/" />);
     const photo = screen.getByRole("img", { name: /Japanese sweet potato casserole/ });
     expect(photo.getAttribute("src")).toBe("/recipes/images/japanese-sweet-potato-casserole.jpg");
-    expect(photo.closest("figure")!.querySelector("figcaption")!.textContent).toBe(
-      "Photo cleaned up with NoteGPT.",
+    const caption = photo.closest("figure")!.querySelector("figcaption")!;
+    expect(caption.textContent).toBe("Photo cleaned up with NoteGPT. See the original.");
+    expect(caption.querySelector("a")!.getAttribute("href")).toBe(
+      "https://github.com/lelCodes/recipes/blob/main/photo-originals/japanese-sweet-potato-casserole_original.jpg",
     );
+  });
+
+  it("links each AI-cleaned photo to an original kept in the repo", () => {
+    for (const post of POSTS) {
+      if (!post.recipe?.photo) continue;
+      expect(
+        existsSync(resolve(__dirname, `../photo-originals/${post.slug}_original.jpg`)),
+        post.slug,
+      ).toBe(true);
+    }
   });
 
   it("shows the site description under the title on the index", () => {

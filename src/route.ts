@@ -29,3 +29,10 @@ export function pathFromLegacyHash(hash: string, base = BASE) {
   const slug = hash.replace(/^#\/?/, "").replace(/\/+$/, "");
   return hash.startsWith("#/") && slug ? `${base}${slug}/` : null;
 }
+
+export const REPO_URL = "https://github.com/lelCodes/recipes";
+
+// The unedited photo behind an AI-cleaned one, kept in the repo (not the site).
+export function originalPhotoHref(slug: string) {
+  return `${REPO_URL}/blob/main/photo-originals/${slug}_original.jpg`;
+}

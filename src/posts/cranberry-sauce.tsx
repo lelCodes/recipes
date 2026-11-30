@@ -1,6 +1,7 @@
 // Recipes. Copyright (C) 2026 lelCodes. Licensed under GPL-3.0-or-later; see LICENSE.
 
 import { RecipeCard, type Recipe } from "../components/recipe-card";
+import { BASE, originalPhotoHref } from "../route";
 import type { Post } from "./types";
 
 export const cranberrySauceRecipe: Recipe = {
@@ -14,6 +15,18 @@ export const cranberrySauceRecipe: Recipe = {
       good cranberries...
     </p>
   ),
+  photo: {
+    src: `${BASE}images/cranberry-sauce.jpg`,
+    alt: "Homemade cranberry sauce with whole and burst berries in a glass bowl with a white spoon, on a red lid",
+    width: 1254,
+    height: 1254,
+    credit: (
+      <>
+        Photo cleaned up with NoteGPT.{" "}
+        <a href={originalPhotoHref("cranberry-sauce")}>See the original</a>.
+      </>
+    ),
+  },
   totalTime: "28 min",
   servings: "8 to 10",
   times: [

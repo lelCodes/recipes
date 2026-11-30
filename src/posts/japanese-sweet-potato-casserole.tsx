@@ -1,7 +1,7 @@
 // Recipes. Copyright (C) 2026 lelCodes. Licensed under GPL-3.0-or-later; see LICENSE.
 
 import { RecipeCard, Temp, type Recipe } from "../components/recipe-card";
-import { BASE } from "../route";
+import { BASE, originalPhotoHref } from "../route";
 import type { Post } from "./types";
 
 export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
@@ -19,7 +19,12 @@ export const japaneseSweetPotatoCasseroleRecipe: Recipe = {
     alt: "Japanese sweet potato casserole in a glass bowl, topped with toasted marshmallows, with a scoop taken out to show the pale golden filling",
     width: 1254,
     height: 1254,
-    credit: "Photo cleaned up with NoteGPT.",
+    credit: (
+      <>
+        Photo cleaned up with NoteGPT.{" "}
+        <a href={originalPhotoHref("japanese-sweet-potato-casserole")}>See the original</a>.
+      </>
+    ),
   },
   totalTime: "60 min",
   times: [

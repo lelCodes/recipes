@@ -26,6 +26,7 @@ src/
 recipe-md/                   your drafts: about.md, intros, site description
 scripts/prerender.mjs        writes each page's HTML, 404.html, sitemap.xml
 public/images/               published recipe photos
+photo-originals/              unedited originals of AI-cleaned photos, linked from each photo credit
 ```
 
 ## Adding a Post
