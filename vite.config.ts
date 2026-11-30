@@ -3,8 +3,11 @@ import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Relative asset paths so the built site also runs from file:// or a subpath.
-  base: "./",
+  // Absolute base, since each post is prerendered into its own folder
+  // (/recipes/<slug>/index.html) and relative asset paths would break there.
+  base: "/recipes/",
+  // Bundle the UI package into the prerender build so its CSS imports resolve.
+  ssr: { noExternal: ["@lelcodes/ui"] },
   plugins: [react()],
   server: { port: 5818, watch: { ignored: ["**/coverage/**", "**/dist/**"] } },
   test: {

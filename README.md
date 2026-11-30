@@ -7,18 +7,21 @@ Recipe blog for lelcodes.github.io, served at `lelcodes.github.io/recipes`. Buil
 
 ## Layout
 
-| Path                                     | Role                                                                                                         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [src/posts/](src/posts/)                 | One file per post, exporting a `Post` and its `Recipe`                                                       |
-| [src/posts/index.ts](src/posts/index.ts) | `POSTS` list, newest first, and slug lookup                                                                  |
-| [src/App.tsx](src/App.tsx)               | Post index and post page, chosen by the URL hash (`#/<slug>`)                                                |
-| [.gitignore](.gitignore)                 | Also the to-convert checklist: each source file copied from another site is listed and stays out of the repo |
+| Path                                           | Role                                                                                                         |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| [src/posts/](src/posts/)                       | One file per post, exporting a `Post` and its `Recipe`                                                       |
+| [src/posts/index.ts](src/posts/index.ts)       | `POSTS` list, newest first, and slug lookup                                                                  |
+| [src/App.tsx](src/App.tsx)                     | Post index and post page, chosen by the URL path (`/recipes/<slug>/`)                                        |
+| [src/seo.ts](src/seo.ts)                       | Page titles, search summaries, and schema.org Recipe data for each post                                      |
+| [scripts/prerender.mjs](scripts/prerender.mjs) | After the build, writes a complete HTML page per post, a 404 page, and `sitemap.xml`                         |
+| [.gitignore](.gitignore)                       | Also the to-convert checklist: each source file copied from another site is listed and stays out of the repo |
 
 ## Adding a Post
 
 1. Create `src/posts/<slug>.tsx` exporting a `Post` whose `body` holds the prose and a `RecipeCard`.
-2. Add its import to `POSTS` in [src/posts/index.ts](src/posts/index.ts).
-3. Once every recipe in a source file has a post, move its line in [.gitignore](.gitignore) from **To convert** to **Converted**, so the file stays out of the repo.
+2. Add its import to `POSTS` in [src/posts/index.ts](src/posts/index.ts), and give the post a `description` (about 150 characters) for search results.
+3. Add a photo under `public/images/` and set the post's `image`, since Google shows recipe results with a photo only.
+4. Once every recipe in a source file has a post, move its line in [.gitignore](.gitignore) from **To convert** to **Converted**, so the file stays out of the repo.
 
 ## Commands
 

@@ -9,7 +9,7 @@
   "prettier": "@lelcodes/ui/prettier",
   "scripts": {
     "dev": "vite --open",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "verify": "npm run lint && npm run format:check && npm test && npm run build",
     "prepare": "git config core.hooksPath .githooks",
     "lint": "eslint . && stylelint \"**/*.css\"",

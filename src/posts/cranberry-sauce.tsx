@@ -181,6 +181,10 @@ export const cranberrySauce: Post = {
   title: "Cranberry Sauce",
   date: "2026-11-28",
   recipe: cranberrySauceRecipe,
+  description:
+    "Homemade cranberry sauce with orange juice, cinnamon, ginger, and lemon, with a timeline of what to prep while it simmers. Ready in 28 minutes.",
+  keywords: ["cranberry sauce", "homemade cranberry sauce", "Thanksgiving", "orange", "ginger"],
+  category: "Sauce",
   body: (
     <>
       <RecipeCard recipe={cranberrySauceRecipe} />

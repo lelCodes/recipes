@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { POSTS } from "./posts";
 import { cranberrySauceRecipe } from "./posts/cranberry-sauce";
-import { slugFromHash } from "./use-hash-route";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { BASE, pathFromLegacyHash, slugFromPath } from "./route";
 import {
   BACK_LINK_DEFAULT_HREF,
   BACK_LINK_DEFAULT_LABEL,
@@ -15,26 +17,33 @@ import {
 
 const LICENSE_HREF = "https://github.com/lelCodes/recipes/blob/main/LICENSE";
 
-function goTo(hash: string) {
-  act(() => {
-    window.location.hash = hash;
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-  });
-}
+const POST_PATH = "/recipes/cranberry-sauce/";
 
 // RTL's automatic cleanup only runs under vitest `globals: true`; unmount
 // explicitly so renders don't stack across tests.
-afterEach(() => {
-  cleanup();
-  window.location.hash = "";
-});
+afterEach(cleanup);
 
-describe("slugFromHash", () => {
-  it("reads the slug from a hash route", () => {
-    expect(slugFromHash("#/cranberry-sauce")).toBe("cranberry-sauce");
-    expect(slugFromHash("#cranberry-sauce/")).toBe("cranberry-sauce");
-    expect(slugFromHash("#/")).toBe("");
-    expect(slugFromHash("")).toBe("");
+describe("routes", () => {
+  it("uses the same base path as the build", () => {
+    const config = readFileSync(resolve(__dirname, "../vite.config.ts"), "utf8");
+    expect(config).toContain(`base: "${BASE}"`);
+  });
+
+  it("reads the slug from a post path under the base", () => {
+    expect(slugFromPath("/recipes/cranberry-sauce/", "/recipes/")).toBe("cranberry-sauce");
+    expect(slugFromPath("/recipes/cranberry-sauce", "/recipes/")).toBe("cranberry-sauce");
+    expect(slugFromPath("/recipes/cranberry-sauce/index.html", "/recipes/")).toBe(
+      "cranberry-sauce",
+    );
+    expect(slugFromPath("/recipes/", "/recipes/")).toBe("");
+    expect(slugFromPath("/elsewhere/", "/recipes/")).toBe("");
+  });
+
+  it("maps old hash links to the post's own path", () => {
+    expect(pathFromLegacyHash("#/cranberry-sauce", "/recipes/")).toBe("/recipes/cranberry-sauce/");
+    expect(pathFromLegacyHash("#/", "/recipes/")).toBeNull();
+    expect(pathFromLegacyHash("#top", "/recipes/")).toBeNull();
+    expect(pathFromLegacyHash("", "/recipes/")).toBeNull();
   });
 });
 
@@ -90,11 +99,13 @@ describe("App", () => {
     expect(hrefs).toContain(LICENSE_HREF);
   });
 
-  it("lists every post on the index, linked by hash", () => {
-    render(<App />);
+  it("lists every post on the index, linked to its own page", () => {
+    render(<App path="/recipes/" />);
     expect(screen.getByRole("heading", { level: 1, name: "Recipes" })).toBeTruthy();
     for (const p of POSTS) {
-      expect(screen.getByRole("link", { name: p.title }).getAttribute("href")).toBe(`#/${p.slug}`);
+      expect(screen.getByRole("link", { name: p.title }).getAttribute("href")).toBe(
+        `/recipes/${p.slug}/`,
+      );
     }
     expect(document.title).toBe("Recipes");
   });
@@ -110,8 +121,7 @@ describe("App", () => {
   });
 
   it("opens the Cranberry Sauce post with its recipe card", () => {
-    render(<App />);
-    goTo("#/cranberry-sauce");
+    render(<App path={POST_PATH} />);
     const article = screen.getByRole("article");
     expect(screen.getByRole("heading", { level: 1, name: "Cranberry Sauce" })).toBeTruthy();
     expect(article.querySelector("time")!.textContent).toBe("November 28, 2026");
@@ -123,17 +133,15 @@ describe("App", () => {
     expect(document.title).toBe("Cranberry Sauce | Recipes");
   });
 
-  it("returns to the index from a post", async () => {
-    render(<App />);
-    goTo("#/cranberry-sauce");
-    expect(screen.getByRole("link", { name: "← All recipes" }).getAttribute("href")).toBe("#/");
-    goTo("#/");
-    expect(screen.queryByRole("article")).toBeNull();
+  it("links a post back to the index", () => {
+    render(<App path={POST_PATH} />);
+    expect(screen.getByRole("link", { name: "← All recipes" }).getAttribute("href")).toBe(
+      "/recipes/",
+    );
   });
 
   it("shows the index for an unknown slug", () => {
-    render(<App />);
-    goTo("#/no-such-post");
+    render(<App path="/recipes/no-such-post/" />);
     expect(screen.queryByRole("article")).toBeNull();
     expect(screen.getByRole("heading", { level: 1, name: "Recipes" })).toBeTruthy();
   });

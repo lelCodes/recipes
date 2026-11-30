@@ -5,10 +5,8 @@ import { useEffect } from "react";
 import { BackLink, FooterCredits, ThemeSwitcher, useTheme } from "@lelcodes/ui";
 import { BlogPost, formatPostDate } from "./components/blog-post";
 import { POSTS, findPost, type Post } from "./posts";
-import { useHashRoute } from "./use-hash-route";
-
-const SITE_TITLE = "Recipes";
-const BYLINE = "Lauren Vu";
+import { BASE, postHref, slugFromPath } from "./route";
+import { AUTHOR, pageMeta, SITE_TITLE } from "./seo";
 
 function PostIndex() {
   return (
@@ -17,7 +15,7 @@ function PostIndex() {
       <ul className="post-list">
         {POSTS.map((p) => (
           <li key={p.slug} className="post-list-item">
-            <a href={`#/${p.slug}`} className="post-list-link">
+            <a href={postHref(p.slug)} className="post-list-link">
               {p.title}
             </a>
             <time dateTime={p.date} className="post-list-date">
@@ -50,13 +48,13 @@ function PostIndex() {
 function PostPage({ post }: { post: Post }) {
   return (
     <>
-      <a href="#/" className="all-recipes">
+      <a href={BASE} className="all-recipes">
         ← All recipes
       </a>
       <BlogPost
         title={post.title}
         date={post.date}
-        byline={BYLINE}
+        byline={AUTHOR}
         lede={post.lede}
         locale="en-US"
         className="post"
@@ -67,14 +65,14 @@ function PostPage({ post }: { post: Post }) {
   );
 }
 
-function App() {
+// `path` is passed when prerendering. In the browser it is read from the URL.
+function App({ path }: { path?: string }) {
   const [theme, setTheme] = useTheme();
-  const slug = useHashRoute();
+  const slug = slugFromPath(path ?? window.location.pathname);
   const post = slug ? findPost(slug) : undefined;
 
   useEffect(() => {
-    document.title = post ? `${post.title} | ${SITE_TITLE}` : SITE_TITLE;
-    window.scrollTo(0, 0);
+    document.title = pageMeta(post).title;
   }, [post]);
 
   return (
