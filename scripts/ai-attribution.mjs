@@ -6,7 +6,7 @@
 //   node scripts/ai-attribution.mjs           # rewrite the report
 //   node scripts/ai-attribution.mjs --check    # exit non-zero when it is stale (CI)
 //
-// Spec: ~/dev/reference-material/ai-attribution-and-disclosure-spec.md
+// Spec: ~/dev/reference-material/specs/ai-attribution-and-disclosure-spec.md
 import { readFileSync, writeFileSync, existsSync, realpathSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
