@@ -4,9 +4,9 @@
 
 | Measure | Lines added |
 |---|---|
-| **By Claude** | 6,009 |
+| **By Claude** | 6,027 |
 | **By the author** | 0 |
-| **Total since baseline** | 6,009 |
+| **Total since baseline** | 6,027 |
 
 Baseline commit `909d9c0` (2026-11-28). Regenerate with `node scripts/ai-attribution.mjs`.
 
@@ -15,6 +15,7 @@ Baseline commit `909d9c0` (2026-11-28). Regenerate with `node scripts/ai-attribu
 | Change type | Commits | By Claude | By the author |
 |---|---|---|---|
 | `feat` | 11 | 6,006 | 0 |
+| `fix` | 1 | 18 | 0 |
 | `chore` | 2 | 2 | 0 |
 | `docs` | 1 | 1 | 0 |
 
@@ -44,4 +45,4 @@ Baseline commit `909d9c0` (2026-11-28). Regenerate with `node scripts/ai-attribu
 - `playwright-report/**`
 - `test-results/**`
 
-_Generated 2027-01-02 03:24:43Z.
+_Generated 2027-01-02 19:41:30Z.
